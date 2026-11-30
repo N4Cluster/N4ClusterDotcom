@@ -23,7 +23,7 @@ const read = (path: string) => readFileSync(path, "utf8");
 const OTP_LITERAL =
   "By tapping Send code, you agree to receive a one-time verification text from N4Cluster at this number. 1 msg per request. Msg & data rates may apply. Reply HELP for help, STOP to opt out. See our SMS Terms and Privacy Policy.";
 const ORDER_LITERAL =
-  "Text me updates about this order from N4Cluster. By checking this box, you agree to receive order-related text messages from N4Cluster at the number provided. Msg frequency varies by order. Msg & data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of purchase.";
+  "Text me updates about this order from N4Cluster. By checking this box, you agree to receive order-related text messages from N4Cluster at the number provided. Msg frequency varies by order. Msg & data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of purchase. Mobile information will not be shared with third parties or affiliates for marketing or promotional purposes.";
 const DEALS_LABEL_LITERAL = "Text me N4Cluster Deals: marketing offers about restaurants I've ordered from.";
 const DEALS_LITERAL =
   "By checking this box, you agree to receive recurring automated marketing texts from N4Cluster Deals (N4Cluster Inc) at the number provided, including offers, new menu items and reminders to reorder from restaurants you've ordered from on N4Cluster. Consent is not a condition of purchase. Msg frequency varies. Msg & data rates may apply. Reply HELP for help, STOP to opt out. See Program details, SMS Terms and Privacy Policy.";

@@ -108,10 +108,20 @@ describe("/sms/deals (Deals Marketing campaign, TCR C1DB2ES)", () => {
   });
 });
 
+/** The carrier-required no-sharing sentence of the checkout wording (bff consent v2, sms-v2-2026-12). */
+const ORDER_NO_SHARING =
+  "Mobile information will not be shared with third parties or affiliates for marketing or promotional purposes.";
+
 describe("/sms/orders and /sms/verification", () => {
+  it("shows the checkout wording with the no-sharing sentence after the purchase-condition sentence", () => {
+    expect(smsOrderDisclosure.endsWith(`Consent is not a condition of purchase. ${ORDER_NO_SHARING}`)).toBe(true);
+  });
+
   it("covers order texts only", () => {
     const page = rendered("app/sms/orders/page.tsx");
-    const visible = [page, smsOrderDisclosure, orderSampleNote, ...orderSamples.map((s) => s.body)].join("\n");
+    // The no-sharing sentence names marketing only to rule it out, so it is left out of the word check.
+    const disclosure = smsOrderDisclosure.replace(ORDER_NO_SHARING, "");
+    const visible = [page, disclosure, orderSampleNote, ...orderSamples.map((s) => s.body)].join("\n");
     for (const word of ["marketing", "Deals", "verification", "code", "promotional"]) {
       expect(hasWord(visible, word), word).toBe(false);
     }

@@ -27,7 +27,7 @@ export const sms2faDisclosure = sms2faDisclosureParts.map((p) => p.text).join(""
 
 /** Checkout consent wording; the Terms and Privacy links follow it on screen. */
 export const smsOrderDisclosure =
-  "Text me updates about this order from N4Cluster. By checking this box, you agree to receive order-related text messages from N4Cluster at the number provided. Msg frequency varies by order. Msg & data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of purchase.";
+  "Text me updates about this order from N4Cluster. By checking this box, you agree to receive order-related text messages from N4Cluster at the number provided. Msg frequency varies by order. Msg & data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of purchase. Mobile information will not be shared with third parties or affiliates for marketing or promotional purposes.";
 
 export const orderSampleNote =
   "Order number, restaurant name and ready time vary by order; these examples use made-up values.";
