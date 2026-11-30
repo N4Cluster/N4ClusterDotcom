@@ -24,10 +24,11 @@ describe("SMS terms wording", () => {
     expect(smsTermsHeading).toBe("Text Messaging (SMS) Terms");
   });
 
-  it("introduces all three programs", () => {
+  it("introduces all three N4Cluster programs and points to the restaurant programs", () => {
     expect(smsTermsIntro).toBe(
-      'N4Cluster Inc ("N4Cluster") operates three text message programs, each with its own opt-in. Order notifications and verification codes never include marketing. N4Cluster Deals is our marketing program and is sent only to diners who opt in to it separately.'
+      'N4Cluster Inc ("N4Cluster") operates three text message programs of its own, each with its own opt-in. Order notifications and verification codes never include marketing. N4Cluster Deals is our marketing program and is sent only to diners who opt in to it separately. N4Cluster also sends marketing texts on behalf of participating restaurants that run their own programs, described under Restaurant SMS programs below.'
     );
+    expect(smsTermsIntro).not.toMatch(/merchant/i);
     expect(smsPrograms.map((p) => p.title)).toEqual([
       "1. Order notifications",
       "2. Verification codes",
@@ -129,7 +130,7 @@ describe("SMS privacy wording", () => {
     expect(page).toContain("{smsPrivacyHeading}");
     expect(page).toContain("<LinkedText text={smsPrivacyIntro} />");
     expect(page).toContain("{smsPrivacyStatement}");
-    expect(page).toContain("Last updated: November 14, 2026");
+    expect(page).toContain("Last updated: November 30, 2026");
   });
 
   it("names Stripe as the payment processor, matching the homepage", () => {
@@ -143,13 +144,16 @@ describe("SMS privacy wording", () => {
     // allowing consent-management or support vendors would conflict with it.
     const page = read("app/privacy/page.tsx");
     expect(page).not.toContain("consent management, customer support");
-    // Restaurants never send texts; the only marketing SMS is N4Cluster Deals.
     expect(page).not.toContain("participating restaurants may send");
     expect(page).not.toContain("opt out of promotional SMS");
     const flat = page.replace(/\s+/g, " ");
     expect(flat).not.toContain("does not currently send marketing text");
+    // Restaurant SMS programs exist (N4Cluster sends on the restaurant's behalf),
+    // so the policy must not say Deals is the only marketing SMS.
+    expect(flat).not.toContain("only through N4Cluster Deals");
+    expect(flat).not.toContain("Restaurants do not send marketing texts through N4Cluster");
     expect(flat).toContain(
-      "N4Cluster sends marketing text messages only through N4Cluster Deals, to diners who opt in separately. Restaurants do not send marketing texts through N4Cluster and never receive SMS consent records."
+      'N4Cluster sends marketing text messages through N4Cluster Deals, its own program, to diners who opt in to it separately. N4Cluster also sends marketing text messages on behalf of participating restaurants that run their own program (see our <a href="/terms#sms-restaurant-programs">SMS Terms</a>), only to diners who opt in to that specific restaurant’s program. N4Cluster keeps the consent records for those programs as the restaurant’s technology provider. Mobile numbers and SMS opt-in data are not shared with third parties or affiliates for their marketing or promotional purposes. Restaurants do not receive diners’ phone numbers or email addresses from N4Cluster’s marketing programs.'
     );
     // Restaurant promotions reach customers by email only, so they can't read as restaurant texts.
     expect(flat).toContain(
@@ -161,7 +165,9 @@ describe("SMS privacy wording", () => {
     const page = read("app/privacy/page.tsx");
     const flat = page.replace(/\s+/g, " ");
     const optOut = /You may opt out of promotional email[^<]*/.exec(flat)![0];
-    expect(optOut).toContain("You may stop N4Cluster Deals texts at any time by replying STOP.");
+    expect(optOut).toContain(
+      "You may stop N4Cluster Deals texts, or texts from a restaurant’s program, at any time by replying STOP."
+    );
   });
 
   it("excludes SMS opt-in data from every disclosure category in Section 5", () => {
