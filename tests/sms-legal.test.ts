@@ -104,7 +104,7 @@ describe("SMS terms wording", () => {
     // The 2FA campaign quotes one program block, so each block carries the shared lines.
     expect(page).toMatch(/smsPrograms\.map\([\s\S]*program\.items\.map[\s\S]*smsSharedItems\.map[\s\S]*\)\)\}/);
     expect(page).not.toContain("smsSharedTitle");
-    expect(page).toContain("Last updated: November 13, 2026");
+    expect(page).toContain("Last updated: November 30, 2026");
   });
 });
 
