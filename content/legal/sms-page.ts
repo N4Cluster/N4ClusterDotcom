@@ -157,6 +157,12 @@ export const dealsPage = {
     "Recurring automated marketing texts: offers, new menu items and reminders to reorder, only about restaurants you have ordered from on N4Cluster.",
   terms:
     "Message frequency varies. Message and data rates may apply. Reply HELP for help or email contact@n4cluster.com. Reply STOP to opt out at any time. Consent is not a condition of purchase.",
+  /**
+   * The carrier-required no-sharing sentence (Telnyx ticket 940750, TS-9), verbatim, as its own line.
+   * Page copy only: the checkbox disclosure above stays verbatim from the BFF's SMS_DEALS_DISCLOSURE_PARTS (v2).
+   */
+  noSharing:
+    "Mobile information will not be shared with third parties or affiliates for marketing or promotional purposes.",
   privacy:
     "Mobile numbers and SMS opt-in data are never sold or shared with third parties for marketing or promotional purposes.",
 } as const;
