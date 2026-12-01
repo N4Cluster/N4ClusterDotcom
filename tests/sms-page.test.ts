@@ -25,11 +25,89 @@ const OTP_LITERAL =
 const ORDER_LITERAL =
   "Text me updates about this order from N4Cluster. By checking this box, you agree to receive order-related text messages from N4Cluster at the number provided. Msg frequency varies by order. Msg & data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of purchase. Mobile information will not be shared with third parties or affiliates for marketing or promotional purposes.";
 const DEALS_LABEL_LITERAL = "Text me N4Cluster Deals: marketing offers about restaurants I've ordered from.";
+// The BFF's v4 Deals wording (sms-deals-v4-2026-12): v2 plus the no-sharing sentence.
 const DEALS_LITERAL =
-  "By checking this box, you agree to receive recurring automated marketing texts from N4Cluster Deals (N4Cluster Inc) at the number provided, including offers, new menu items and reminders to reorder from restaurants you've ordered from on N4Cluster. Consent is not a condition of purchase. Msg frequency varies. Msg & data rates may apply. Reply HELP for help, STOP to opt out. See Program details, SMS Terms and Privacy Policy.";
+  "By checking this box, you agree to receive recurring automated marketing texts from N4Cluster Deals (N4Cluster Inc) at the number provided, including offers, new menu items and reminders to reorder from restaurants you've ordered from on N4Cluster. Consent is not a condition of purchase. Msg frequency varies. Msg & data rates may apply. Reply HELP for help, STOP to opt out. Mobile information will not be shared with third parties or affiliates for marketing or promotional purposes. See Program details, SMS Terms and Privacy Policy.";
 
 // BFF_LIB points at another checkout (e.g. a worktree) of apps/storefront-bff/lib.
 const bffLib = process.env.BFF_LIB ?? "../n4-storefront-bff/apps/storefront-bff/lib";
+
+const QUOTED = String.raw`(?:"([^"]*)"|'([^']*)'|\`([^\`]*)\`)`;
+
+/** The value of a quoted string or template literal; `${NAME}` placeholders resolve to string consts in src. */
+const bffLiteral = (src: string, m: RegExpMatchArray, at: number): string => {
+  const template = m[at + 2];
+  if (template === undefined) return m[at] ?? m[at + 1];
+  return template.replace(/\$\{(\w+)\}/g, (_, name: string) => bffString(src, name));
+};
+
+/** A string const declared in src: `[export] const NAME = '...'`, `"..."` or a template literal. */
+function bffString(src: string, name: string): string {
+  const m = new RegExp(String.raw`\bconst ${name}\s*(?::[^=]*)?=\s*${QUOTED}`).exec(src);
+  if (!m) throw new Error(`BFF string const ${name} not found`);
+  return bffLiteral(src, m, 1);
+}
+
+type BffPart = { type: string; text: string; hrefConst?: string };
+
+/** A DisclosurePart[] const declared in src, with `...NAME` spreads of other part consts expanded in place. */
+function bffParts(src: string, name: string): BffPart[] {
+  const block = new RegExp(String.raw`\bconst ${name}\b[^=]*=\s*\[([\s\S]*?)\];`).exec(src);
+  if (!block) throw new Error(`BFF parts const ${name} not found`);
+  const item = new RegExp(
+    String.raw`\.\.\.(\w+)|\{\s*type:\s*'(text|link)',\s*text:\s*${QUOTED}(?:,\s*href:\s*(\w+))?,?\s*\}`,
+    "g",
+  );
+  return [...block[1].matchAll(item)].flatMap((m) =>
+    m[1] ? bffParts(src, m[1]) : [{ type: m[2], text: bffLiteral(src, m, 3), hrefConst: m[6] }],
+  );
+}
+
+// Runs everywhere (no BFF checkout needed): the two layouts the BFF has used for SMS_DEALS_DISCLOSURE_PARTS.
+describe("BFF source parser", () => {
+  const LINKS = `const SMS_DEALS_LINK_PARTS: readonly DisclosurePart[] = [
+  { type: 'link', text: 'Program details', href: SMS_DEALS_PROGRAM_URL },
+  { type: 'text', text: ', ' },
+  { type: 'link', text: 'SMS Terms', href: SMS_DEALS_TERMS_URL },
+];`;
+  const expected = [
+    { type: "text", text: "Reply STOP to opt out. Not shared. See ", hrefConst: undefined },
+    { type: "link", text: "Program details", hrefConst: "SMS_DEALS_PROGRAM_URL" },
+    { type: "text", text: ", ", hrefConst: undefined },
+    { type: "link", text: "SMS Terms", hrefConst: "SMS_DEALS_TERMS_URL" },
+  ];
+
+  it("reads a multi-line literal part followed by a spread (release/2026.14 layout)", () => {
+    const src = `${LINKS}
+export const SMS_DEALS_DISCLOSURE_PARTS: readonly DisclosurePart[] = [
+  {
+    type: 'text',
+    text: "Reply STOP to opt out. Not shared. See ",
+  },
+  ...SMS_DEALS_LINK_PARTS,
+];`;
+    expect(bffParts(src, "SMS_DEALS_DISCLOSURE_PARTS")).toEqual(expected);
+  });
+
+  it("reads a template-literal part built from other consts, followed by a spread (bff #1446 layout)", () => {
+    const src = `const BODY =
+  "Reply STOP to opt out.";
+const NO_SHARING =
+  'Not shared.';
+${LINKS}
+export const SMS_DEALS_DISCLOSURE_PARTS: readonly DisclosurePart[] = [
+  { type: 'text', text: \`\${BODY} \${NO_SHARING} See \` },
+  ...SMS_DEALS_LINK_PARTS,
+];`;
+    expect(bffParts(src, "SMS_DEALS_DISCLOSURE_PARTS")).toEqual(expected);
+    expect(bffString(src, "BODY")).toBe("Reply STOP to opt out.");
+  });
+
+  it("fails loudly on a const it cannot find", () => {
+    expect(() => bffString("const A = 'a';", "B")).toThrow("BFF string const B not found");
+    expect(() => bffParts("const A = 'a';", "B")).toThrow("BFF parts const B not found");
+  });
+});
 
 describe("sms page disclosures", () => {
   it("pins both disclosures literally", () => {
@@ -72,22 +150,16 @@ describe("sms page disclosures", () => {
   });
 
   // Skipped where the sibling BFF checkout is absent (this repo's CI). The BFF
-  // double-quotes strings that contain an apostrophe, so both quote styles are read.
+  // double-quotes strings that contain an apostrophe, builds some texts as template
+  // literals from other consts, and spreads shared parts (...SMS_DEALS_LINK_PARTS),
+  // so all of these are resolved from the BFF sources.
   it.skipIf(!existsSync(`${bffLib}/sms-marketing-consent.ts`))(
     "dealsDisclosureMatchesTheBff",
     () => {
       const deals = read(`${bffLib}/sms-marketing-consent.ts`);
-      const quoted = `(?:"([^"]*)"|'([^']*)')`;
-      const label = new RegExp(`SMS_DEALS_CHECKBOX_LABEL =\\s*${quoted}`).exec(deals)!;
-      expect(smsDealsCheckboxLabel).toBe(label[1] ?? label[2]);
+      expect(smsDealsCheckboxLabel).toBe(bffString(deals, "SMS_DEALS_CHECKBOX_LABEL"));
 
-      const block = /SMS_DEALS_DISCLOSURE_PARTS[^=]*=\s*\[([\s\S]*?)\];/.exec(deals)![1];
-      const partPattern = new RegExp(`type:\\s*'(text|link)',\\s*text:\\s*${quoted}(?:,\\s*href:\\s*(\\w+))?`, "g");
-      const parts = [...block.matchAll(partPattern)].map((m) => ({
-        type: m[1],
-        text: m[2] ?? m[3],
-        hrefConst: m[4],
-      }));
+      const parts = bffParts(deals, "SMS_DEALS_DISCLOSURE_PARTS");
       expect(parts.map((p) => p.type)).toEqual(smsDealsDisclosureParts.map((p) => p.type));
       expect(parts.map((p) => p.text)).toEqual(smsDealsDisclosureParts.map((p) => p.text));
 

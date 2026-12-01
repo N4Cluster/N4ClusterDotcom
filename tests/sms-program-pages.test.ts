@@ -33,7 +33,8 @@ const hasWord = (text: string, word: string) =>
 
 /**
  * The carrier-required no-sharing sentence (Telnyx ticket 940750, TS-9): in the checkout wording
- * (bff consent v2, sms-v2-2026-12) and as its own line on /sms/deals.
+ * (bff consent v2, sms-v2-2026-12), in the Deals checkbox disclosure (bff sms-deals-v4-2026-12) and
+ * as its own line in the Privacy section of /sms/deals.
  */
 const NO_SHARING =
   "Mobile information will not be shared with third parties or affiliates for marketing or promotional purposes.";
@@ -96,6 +97,11 @@ describe("/sms/deals (Deals Marketing campaign, TCR C1DB2ES)", () => {
     const privacy = page.indexOf("<h2>Privacy</h2>");
     expect(privacy).toBeGreaterThan(-1);
     expect(page.indexOf("{dealsPage.noSharing}")).toBeGreaterThan(privacy);
+  });
+
+  it("shows the no-sharing sentence in the checkbox disclosure, before the links (bff sms-deals-v4-2026-12)", () => {
+    expect(smsDealsDisclosure).toContain(`Reply HELP for help, STOP to opt out. ${NO_SHARING} See Program details`);
+    expect(smsDealsDisclosure.split(NO_SHARING)).toHaveLength(2);
   });
 
   it("lists the four marketing samples and nothing else", () => {
