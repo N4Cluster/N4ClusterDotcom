@@ -66,7 +66,15 @@ export const restaurantProgramPages: readonly RestaurantProgramPage[] = [
         body: "Pasta and Pita Grill: New on the menu, chicken shawarma bowls. Try one this week at https://pastaandpitagrill.com. Reply STOP to opt out.",
       },
     ],
-    screenshots: [],
+    screenshots: [
+      {
+        src: "/sms/restaurant-programs/pasta-and-pita-grill-checkout.png",
+        width: 1019,
+        height: 670,
+        caption:
+          "Checkout on Pasta and Pita Grill's online ordering site, captured on N4Cluster's test environment before launch: the restaurant's marketing checkbox, unchecked, below the separate order-text checkbox",
+      },
+    ],
   },
 ];
 
