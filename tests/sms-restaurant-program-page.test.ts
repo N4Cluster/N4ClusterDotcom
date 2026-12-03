@@ -86,6 +86,20 @@ describe("/sms/restaurant-programs/<slug> (a restaurant's own Marketing campaign
     ]);
   });
 
+  it("shows the checkbox screenshot, which exists and names its source", () => {
+    const [page] = restaurantProgramPages;
+    expect(page.screenshots).toHaveLength(1);
+    for (const s of page.screenshots) {
+      const png = readFileSync(`public${s.src}`);
+      expect(png.subarray(1, 4).toString()).toBe("PNG");
+      expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([s.width, s.height]);
+      expect(s.caption).toContain("test environment");
+      for (const word of restaurantPageForbidden) {
+        expect(s.caption.toLowerCase()).not.toContain(word.toLowerCase());
+      }
+    }
+  });
+
   it("is in the sitemap", () => {
     expect(read("app/sitemap.ts")).toContain("restaurantProgramPath(p.slug)");
   });
