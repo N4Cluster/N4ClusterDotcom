@@ -27,7 +27,7 @@ export const sms2faDisclosure = sms2faDisclosureParts.map((p) => p.text).join(""
 
 /** Checkout consent wording; the Terms and Privacy links follow it on screen. */
 export const smsOrderDisclosure =
-  "Text me updates about this order from N4Cluster. By checking this box, you agree to receive order-related text messages from N4Cluster at the number provided. Msg frequency varies by order. Msg & data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of purchase.";
+  "Text me updates about this order from N4Cluster. By checking this box, you agree to receive order-related text messages from N4Cluster at the number provided. Msg frequency varies by order. Msg & data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of purchase. Mobile information will not be shared with third parties or affiliates for marketing or promotional purposes.";
 
 export const orderSampleNote =
   "Order number, restaurant name and ready time vary by order; these examples use made-up values.";
@@ -72,17 +72,18 @@ export const otpSamples = [
   },
 ] as const;
 
-/** Deals checkbox label, verbatim from the BFF's SMS_DEALS_CHECKBOX_LABEL (v2, campaign resubmission). */
+/** Deals checkbox label, verbatim from the BFF's SMS_DEALS_CHECKBOX_LABEL (unchanged from v2 to v4). */
 export const smsDealsCheckboxLabel = "Text me N4Cluster Deals: marketing offers about restaurants I've ordered from.";
 
 /**
  * Parts of the Deals disclosure shown beneath the checkbox, verbatim from the
- * BFF's SMS_DEALS_DISCLOSURE_PARTS (v2); link parts render as anchors.
+ * BFF's SMS_DEALS_DISCLOSURE_PARTS (v4, sms-deals-v4-2026-12: v2 plus the
+ * carrier-required no-sharing sentence); link parts render as anchors.
  */
 export const smsDealsDisclosureParts = [
   {
     type: "text",
-    text: "By checking this box, you agree to receive recurring automated marketing texts from N4Cluster Deals (N4Cluster Inc) at the number provided, including offers, new menu items and reminders to reorder from restaurants you've ordered from on N4Cluster. Consent is not a condition of purchase. Msg frequency varies. Msg & data rates may apply. Reply HELP for help, STOP to opt out. See ",
+    text: "By checking this box, you agree to receive recurring automated marketing texts from N4Cluster Deals (N4Cluster Inc) at the number provided, including offers, new menu items and reminders to reorder from restaurants you've ordered from on N4Cluster. Consent is not a condition of purchase. Msg frequency varies. Msg & data rates may apply. Reply HELP for help, STOP to opt out. Mobile information will not be shared with third parties or affiliates for marketing or promotional purposes. See ",
   },
   { type: "link", text: "Program details", href: "/sms/deals" },
   { type: "text", text: ", " },
@@ -157,6 +158,13 @@ export const dealsPage = {
     "Recurring automated marketing texts: offers, new menu items and reminders to reorder, only about restaurants you have ordered from on N4Cluster.",
   terms:
     "Message frequency varies. Message and data rates may apply. Reply HELP for help or email contact@n4cluster.com. Reply STOP to opt out at any time. Consent is not a condition of purchase.",
+  /**
+   * The carrier-required no-sharing sentence (Telnyx ticket 940750, TS-9), verbatim, as its own line.
+   * The checkbox disclosure above also carries it (BFF v4), but that block quotes the checkout wording;
+   * this line is the program's own privacy statement, so it stays whatever the checkbox wording is.
+   */
+  noSharing:
+    "Mobile information will not be shared with third parties or affiliates for marketing or promotional purposes.",
   privacy:
     "Mobile numbers and SMS opt-in data are never sold or shared with third parties for marketing or promotional purposes.",
 } as const;

@@ -9,6 +9,15 @@ import {
   smsTermsHeading,
   smsTermsIntro,
 } from "@/content/legal/sms";
+import {
+  formatRestaurantSmsProgram,
+  restaurantSmsAnchor,
+  restaurantSmsHeading,
+  restaurantSmsIntro,
+  restaurantSmsItems,
+  restaurantSmsProgramListIntro,
+  restaurantSmsPrograms,
+} from "@/content/legal/sms-restaurant-programs";
 
 export const metadata: Metadata = {
   title: "Terms of Service",
@@ -22,7 +31,7 @@ export default function TermsPage() {
       <Container size="md">
         <div className={proseClasses}>
           <h1>Terms of Service</h1>
-          <p className="text-muted text-sm">Last updated: November 13, 2026</p>
+          <p className="text-muted text-sm">Last updated: November 30, 2026</p>
 
           <p>
             These Terms of Service (&quot;Terms&quot;) govern your access to and use of the N4Cluster website located at n4cluster.com (the &quot;Site&quot;). By using the Site, you agree to these Terms.
@@ -82,6 +91,24 @@ export default function TermsPage() {
               </ul>
             </div>
           ))}
+
+          <h2 id={restaurantSmsAnchor} className="scroll-mt-24">
+            {restaurantSmsHeading}
+          </h2>
+          <p>{restaurantSmsIntro}</p>
+          <p>{restaurantSmsProgramListIntro}</p>
+          <ul>
+            {restaurantSmsPrograms.map((program) => (
+              <li key={program.name}>{formatRestaurantSmsProgram(program)}</li>
+            ))}
+          </ul>
+          <ul>
+            {restaurantSmsItems.map((item) => (
+              <li key={item}>
+                <LinkedText text={item} />
+              </li>
+            ))}
+          </ul>
 
           <h2>Changes to These Terms</h2>
           <p>

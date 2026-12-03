@@ -78,6 +78,7 @@ export default function SmsDealsPage() {
           </ul>
 
           <h2>Privacy</h2>
+          <p>{dealsPage.noSharing}</p>
           <p>{dealsPage.privacy}</p>
           <p>
             <Link href="/terms#sms-deals">SMS Terms</Link> · <Link href="/privacy">Privacy Policy</Link>

@@ -21,7 +21,7 @@ export default function PrivacyPage() {
       <Container size="md">
         <div className={proseClasses}>
           <h1>Privacy Policy</h1>
-          <p className="text-muted text-sm">Last updated: November 14, 2026</p>
+          <p className="text-muted text-sm">Last updated: November 30, 2026</p>
 
           <p>
             This Privacy Policy explains how N4Cluster Inc (“N4Cluster,” “we,”
@@ -419,9 +419,17 @@ export default function PrivacyPage() {
             restaurant’s instructions or may determine the content and audience
             for N4Cluster communications, in each case subject to applicable
             consent and preference requirements. N4Cluster sends marketing text
-            messages only through N4Cluster Deals, to diners who opt in
-            separately. Restaurants do not send marketing texts through
-            N4Cluster and never receive SMS consent records.
+            messages through N4Cluster Deals, its own program, to diners who
+            opt in to it separately. N4Cluster also sends marketing text
+            messages on behalf of participating restaurants that run their own
+            program (see our <a href="/terms#sms-restaurant-programs">SMS Terms</a>),
+            only to diners who opt in to that specific restaurant’s program.
+            N4Cluster keeps the consent records for those programs as the
+            restaurant’s technology provider. Mobile numbers and SMS opt-in
+            data are not shared with third parties or affiliates for their
+            marketing or promotional purposes. Restaurants do not receive
+            diners’ phone numbers or email addresses from N4Cluster’s
+            marketing programs.
           </p>
           <p>
             Customer information associated with one restaurant will not be
@@ -430,8 +438,8 @@ export default function PrivacyPage() {
           </p>
           <p>
             You may opt out of promotional email using the unsubscribe mechanism
-            in the message. You may stop N4Cluster Deals texts at any time by
-            replying STOP. Where required by
+            in the message. You may stop N4Cluster Deals texts, or texts from a
+            restaurant’s program, at any time by replying STOP. Where required by
             law, consent to marketing messages is obtained separately and is not a
             condition of purchase. Opting out of marketing does not prevent
             service-related communications necessary to complete an order, provide

@@ -31,6 +31,14 @@ const rendered = (path: string) =>
 const hasWord = (text: string, word: string) =>
   new RegExp(`\\b${word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i").test(text);
 
+/**
+ * The carrier-required no-sharing sentence (Telnyx ticket 940750, TS-9): in the checkout wording
+ * (bff consent v2, sms-v2-2026-12), in the Deals checkbox disclosure (bff sms-deals-v4-2026-12) and
+ * as its own line in the Privacy section of /sms/deals.
+ */
+const NO_SHARING =
+  "Mobile information will not be shared with third parties or affiliates for marketing or promotional purposes.";
+
 describe("/sms/deals (Deals Marketing campaign, TCR C1DB2ES)", () => {
   const page = rendered("app/sms/deals/page.tsx");
   const visible = [
@@ -39,6 +47,7 @@ describe("/sms/deals (Deals Marketing campaign, TCR C1DB2ES)", () => {
     dealsPage.whoSends,
     dealsPage.whatYouGet,
     dealsPage.terms,
+    dealsPage.noSharing,
     dealsPage.privacy,
     ...dealsOptInSteps,
     smsDealsCheckboxLabel,
@@ -72,6 +81,7 @@ describe("/sms/deals (Deals Marketing campaign, TCR C1DB2ES)", () => {
       "smsDealsDisclosureParts.map",
       "{dealsPage.terms}",
       "dealsSamples.map",
+      "{dealsPage.noSharing}",
       "{dealsPage.privacy}",
       'href="/terms#sms-deals"',
       'href="/privacy"',
@@ -79,6 +89,19 @@ describe("/sms/deals (Deals Marketing campaign, TCR C1DB2ES)", () => {
     ].map((marker) => page.indexOf(marker));
     expect(order.every((i) => i > -1)).toBe(true);
     expect([...order].sort((a, b) => a - b)).toEqual(order);
+  });
+
+  it("shows the carrier-required no-sharing sentence as its own line in the Privacy section", () => {
+    expect(dealsPage.noSharing).toBe(NO_SHARING);
+    expect(page).toContain("<p>{dealsPage.noSharing}</p>");
+    const privacy = page.indexOf("<h2>Privacy</h2>");
+    expect(privacy).toBeGreaterThan(-1);
+    expect(page.indexOf("{dealsPage.noSharing}")).toBeGreaterThan(privacy);
+  });
+
+  it("shows the no-sharing sentence in the checkbox disclosure, before the links (bff sms-deals-v4-2026-12)", () => {
+    expect(smsDealsDisclosure).toContain(`Reply HELP for help, STOP to opt out. ${NO_SHARING} See Program details`);
+    expect(smsDealsDisclosure.split(NO_SHARING)).toHaveLength(2);
   });
 
   it("lists the four marketing samples and nothing else", () => {
@@ -109,9 +132,15 @@ describe("/sms/deals (Deals Marketing campaign, TCR C1DB2ES)", () => {
 });
 
 describe("/sms/orders and /sms/verification", () => {
+  it("shows the checkout wording with the no-sharing sentence after the purchase-condition sentence", () => {
+    expect(smsOrderDisclosure.endsWith(`Consent is not a condition of purchase. ${NO_SHARING}`)).toBe(true);
+  });
+
   it("covers order texts only", () => {
     const page = rendered("app/sms/orders/page.tsx");
-    const visible = [page, smsOrderDisclosure, orderSampleNote, ...orderSamples.map((s) => s.body)].join("\n");
+    // The no-sharing sentence names marketing only to rule it out, so it is left out of the word check.
+    const disclosure = smsOrderDisclosure.replace(NO_SHARING, "");
+    const visible = [page, disclosure, orderSampleNote, ...orderSamples.map((s) => s.body)].join("\n");
     for (const word of ["marketing", "Deals", "verification", "code", "promotional"]) {
       expect(hasWord(visible, word), word).toBe(false);
     }
