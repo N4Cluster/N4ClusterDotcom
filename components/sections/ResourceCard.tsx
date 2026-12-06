@@ -2,6 +2,15 @@ import Link from "next/link";
 import { Badge } from "@/components/ui/Badge";
 import { ArrowRight } from "lucide-react";
 
+/** A plain string is a paragraph. Everything else is an explicit block. */
+export type ArticleBlock =
+  | string
+  | { h2: string }
+  | { h3: string }
+  | { ul: string[] }
+  | { ol: string[] }
+  | { table: { head: string[]; rows: string[][]; caption?: string } };
+
 export interface Resource {
   category: string;
   title: string;
@@ -9,7 +18,7 @@ export interface Resource {
   href: string;
   date?: string;
   readTime?: string;
-  body?: string[];
+  body?: ArticleBlock[];
 }
 
 interface ResourceCardProps {

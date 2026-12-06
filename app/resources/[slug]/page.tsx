@@ -6,6 +6,56 @@ import { proseClasses } from "@/lib/prose";
 import { Container } from "@/components/ui/Container";
 import { Badge } from "@/components/ui/Badge";
 import { resources } from "@/content/pages/resources";
+import type { ArticleBlock } from "@/components/sections/ResourceCard";
+
+function Block({ block }: { block: ArticleBlock }) {
+  const text = "text-ink-2 leading-relaxed text-base";
+  if (typeof block === "string") return <p className={`${text} mb-6`}>{block}</p>;
+  if ("h2" in block)
+    return <h2 className="font-display text-2xl font-bold text-ink mt-12 mb-4">{block.h2}</h2>;
+  if ("h3" in block)
+    return <h3 className="font-display text-xl font-bold text-ink mt-8 mb-3">{block.h3}</h3>;
+  if ("ul" in block || "ol" in block) {
+    const ordered = "ol" in block;
+    const items = ordered ? block.ol : block.ul;
+    const List = ordered ? "ol" : "ul";
+    return (
+      <List className={`${text} mb-6 pl-6 space-y-2 ${ordered ? "list-decimal" : "list-disc"}`}>
+        {items.map((item, i) => (
+          <li key={i}>{item}</li>
+        ))}
+      </List>
+    );
+  }
+  const { head, rows, caption } = block.table;
+  return (
+    <div className="mb-8 overflow-x-auto rounded-2xl border border-line bg-white">
+      <table className="w-full text-left text-sm">
+        {caption && <caption className="p-3 text-left text-xs text-muted">{caption}</caption>}
+        <thead className="bg-cream-3 text-ink">
+          <tr>
+            {head.map((h) => (
+              <th key={h} scope="col" className="px-4 py-3 font-semibold">
+                {h}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody className="text-ink-2">
+          {rows.map((row, i) => (
+            <tr key={i} className="border-t border-line">
+              {row.map((cell, j) => (
+                <td key={j} className="px-4 py-3 align-top">
+                  {cell}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
 
 function findResource(slug: string) {
   return resources.find((r) => r.href === `/resources/${slug}`);
@@ -69,13 +119,8 @@ export default async function ResourceArticlePage({
         </p>
 
         <article className={`${proseClasses} prose-lg`}>
-          {resource.body.map((paragraph, i) => (
-            <p
-              key={i}
-              className="text-ink-2 leading-relaxed mb-6 text-base"
-            >
-              {paragraph}
-            </p>
+          {resource.body.map((block, i) => (
+            <Block key={i} block={block} />
           ))}
         </article>
 
