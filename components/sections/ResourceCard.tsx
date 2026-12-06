@@ -9,6 +9,7 @@ export type ArticleBlock =
   | { h3: string }
   | { ul: string[] }
   | { ol: string[] }
+  | { sources: { label: string; href: string; note?: string }[] }
   | { table: { head: string[]; rows: string[][]; caption?: string } };
 
 export interface Resource {

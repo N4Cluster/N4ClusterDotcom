@@ -27,6 +27,23 @@ function Block({ block }: { block: ArticleBlock }) {
       </List>
     );
   }
+  if ("sources" in block)
+    return (
+      <ul className={`${text} mb-6 pl-6 space-y-2 list-disc`}>
+        {block.sources.map((s) => (
+          <li key={s.href}>
+            <a
+              href={s.href}
+              {...(s.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+              className="text-green-deep underline underline-offset-2 break-words"
+            >
+              {s.label}
+            </a>
+            {s.note && <span className="text-muted"> ({s.note})</span>}
+          </li>
+        ))}
+      </ul>
+    );
   const { head, rows, caption } = block.table;
   return (
     <div className="mb-8 overflow-x-auto rounded-2xl border border-line bg-white">
