@@ -97,6 +97,13 @@ export async function generateMetadata({
   return {
     title: resource.metaTitle ?? resource.title,
     description: resource.metaDescription ?? resource.excerpt,
+    openGraph: {
+      type: "article",
+      publishedTime: resource.date,
+      authors: [siteConfig.founder.name],
+    },
+    // The root layout sets an explicit twitter image, which wins over the file convention.
+    twitter: { images: [`${siteConfig.url}${resource.href}/opengraph-image`] },
   };
 }
 
@@ -121,13 +128,16 @@ export default async function ResourceArticlePage({
     datePublished: resource.date,
     dateModified: resource.date,
     mainEntityOfPage: url,
-    image: `${siteConfig.url}/opengraph-image`,
-    author: { "@type": "Organization", name: siteConfig.name, url: siteConfig.url },
-    publisher: {
-      "@type": "Organization",
-      name: siteConfig.name,
-      logo: { "@type": "ImageObject", url: `${siteConfig.url}/brand/n4cluster-mark.svg` },
+    image: `${url}/opengraph-image`,
+    author: {
+      "@type": "Person",
+      "@id": `${siteConfig.url}${siteConfig.founder.path}`,
+      name: siteConfig.founder.name,
+      jobTitle: siteConfig.founder.jobTitle,
+      url: `${siteConfig.url}${siteConfig.founder.path}`,
+      worksFor: { "@id": `${siteConfig.url}/#organization` },
     },
+    publisher: { "@id": `${siteConfig.url}/#organization` },
   };
 
   return (

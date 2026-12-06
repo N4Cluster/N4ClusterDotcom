@@ -6,6 +6,7 @@ import { Container } from "@/components/ui/Container";
 import { SectionIntro } from "@/components/ui/SectionIntro";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
+import { siteConfig } from "@/content/site/settings";
 import { complementaryChannels, mission, values } from "@/content/company";
 
 export const metadata: Metadata = {
@@ -25,6 +26,17 @@ export default function AboutPage() {
   return (
     <>
       <JsonLd data={breadcrumb([["About", "/about"]])} />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Person",
+          "@id": `${siteConfig.url}${siteConfig.founder.path}`,
+          name: siteConfig.founder.name,
+          jobTitle: siteConfig.founder.jobTitle,
+          url: `${siteConfig.url}${siteConfig.founder.path}`,
+          worksFor: { "@id": `${siteConfig.url}/#organization` },
+        }}
+      />
       <HeroCentered
         eyebrow="About N4Cluster"
         heading="Why N4Cluster exists"
@@ -63,6 +75,19 @@ export default function AboutPage() {
               </p>
             </div>
           </div>
+        </Container>
+      </section>
+
+      <section id="prerana-shah" className="bg-cream py-12">
+        <Container size="lg">
+          <p className="text-ink-3 text-base leading-relaxed">
+            <strong className="text-ink">{siteConfig.founder.name}</strong>,{" "}
+            {siteConfig.founder.jobTitle} of N4Cluster, writes the guides in our{" "}
+            <Link href="/resources" className="text-green-deep underline underline-offset-2">
+              Resources
+            </Link>{" "}
+            section. {siteConfig.contact.founderLine}
+          </p>
         </Container>
       </section>
 

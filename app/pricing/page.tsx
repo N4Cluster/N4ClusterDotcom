@@ -55,6 +55,7 @@ const productSchema = {
     "@type": "Offer",
     price: "99.00",
     priceCurrency: "USD",
+    availability: "https://schema.org/InStock",
     description: `${priceDisplay.merchantFees}. No commission. ${priceDisplay.trial}.`,
     priceSpecification: {
       "@type": "UnitPriceSpecification",

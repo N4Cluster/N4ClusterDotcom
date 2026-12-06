@@ -26,6 +26,7 @@ const websiteSchema = {
   "@type": "WebSite",
   name: siteConfig.name,
   url: siteConfig.url,
+  publisher: { "@id": `${siteConfig.url}/#organization` },
 };
 
 export default function HomePage() {
