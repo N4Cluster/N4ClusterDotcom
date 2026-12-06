@@ -45,7 +45,7 @@ export function Hero() {
       <div className="relative min-w-0 flex-[1_1_540px] max-md:flex max-md:flex-col max-md:items-center max-md:gap-6 md:h-[clamp(370px,calc(100svh-320px),640px)]">
         <Image
           src="/images/stock/cafe-counter.jpg"
-          alt=""
+          alt="Smiling barista at a neighborhood café counter, ready to take orders"
           width={900}
           height={1000}
           priority

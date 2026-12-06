@@ -1,3 +1,4 @@
+import { JsonLd, breadcrumb } from "@/lib/jsonld";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { HeroCentered } from "@/components/sections/HeroCentered";
@@ -148,6 +149,7 @@ const solutions: Solution[] = [
 export default function SolutionsPage() {
   return (
     <>
+      <JsonLd data={breadcrumb([["Solutions", "/solutions"]])} />
       <HeroCentered
         eyebrow="Solutions"
         heading="Independent, multi-location, delivery-first — one fixed price."

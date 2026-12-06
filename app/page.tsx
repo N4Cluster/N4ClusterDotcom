@@ -1,3 +1,4 @@
+import { JsonLd } from "@/lib/jsonld";
 import type { Metadata } from "next";
 import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
 import { Hero } from "@/components/home/Hero";
@@ -20,9 +21,17 @@ export const metadata: Metadata = {
     `Give customers who already know your restaurant a direct way to order, under your own brand. One fixed price. No commission, ever. Keep your delivery apps for discovery.`,
 };
 
+const websiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: siteConfig.name,
+  url: siteConfig.url,
+};
+
 export default function HomePage() {
   return (
     <>
+      <JsonLd data={websiteSchema} />
       <AnnouncementBar />
       <Hero />
       <StatStrip />

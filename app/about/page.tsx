@@ -1,3 +1,4 @@
+import { JsonLd, breadcrumb } from "@/lib/jsonld";
 import type { Metadata } from "next";
 import { HeroCentered } from "@/components/sections/HeroCentered";
 import { CTASection } from "@/components/sections/CTASection";
@@ -23,6 +24,7 @@ const capabilities = [
 export default function AboutPage() {
   return (
     <>
+      <JsonLd data={breadcrumb([["About", "/about"]])} />
       <HeroCentered
         eyebrow="About N4Cluster"
         heading="Why N4Cluster exists"

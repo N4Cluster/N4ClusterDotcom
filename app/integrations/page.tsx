@@ -1,3 +1,4 @@
+import { JsonLd, breadcrumb } from "@/lib/jsonld";
 import type { Metadata } from "next";
 import { HeroCentered } from "@/components/sections/HeroCentered";
 import { FeatureGrid } from "@/components/sections/FeatureGrid";
@@ -78,6 +79,7 @@ const architectureFeatures = [
 export default function IntegrationsPage() {
   return (
     <>
+      <JsonLd data={breadcrumb([["Integrations", "/integrations"]])} />
       <HeroCentered
         eyebrow="Integrations"
         heading="Integration-ready by design"
