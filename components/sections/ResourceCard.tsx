@@ -19,6 +19,10 @@ export interface Resource {
   href: string;
   date?: string;
   readTime?: string;
+  /** Search-result title, without the " | N4Cluster" suffix the layout adds. Aim for 48 or fewer so the whole title is 60 or fewer. Falls back to `title`. */
+  metaTitle?: string;
+  /** Search-result description, aim for 130-150 characters. Falls back to `excerpt`. */
+  metaDescription?: string;
   body?: ArticleBlock[];
 }
 

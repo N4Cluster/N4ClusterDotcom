@@ -93,8 +93,8 @@ export async function generateMetadata({
   const resource = findResource(slug);
   if (!resource) return {};
   return {
-    title: resource.title,
-    description: resource.excerpt,
+    title: resource.metaTitle ?? resource.title,
+    description: resource.metaDescription ?? resource.excerpt,
   };
 }
 
