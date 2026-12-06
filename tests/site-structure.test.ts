@@ -98,7 +98,9 @@ describe("navigation", () => {
     expect(footerLinks.map((g) => g.heading)).toEqual(["Product", "Resources", "Company"]);
     expect(hrefs("Company")).toEqual(expect.arrayContaining(["/mission", "/solutions", "/careers"]));
     const all = footerLinks.flatMap((g) => g.links.map((l) => l.href));
-    for (const gone of ["/resources", "/partners", "/integrations"]) expect(all).not.toContain(gone);
+    // /resources is footer-only on purpose: it keeps the owner guides crawlable from every page without widening the header nav.
+    expect(all).toContain("/resources");
+    for (const gone of ["/partners", "/integrations"]) expect(all).not.toContain(gone);
   });
 });
 

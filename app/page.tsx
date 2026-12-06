@@ -12,6 +12,7 @@ import { LiveInDays } from "@/components/home/LiveInDays";
 import { PilotSection } from "@/components/home/PilotSection";
 import { FinalCta } from "@/components/home/FinalCta";
 import { FAQAccordion } from "@/components/sections/FAQAccordion";
+import { RelatedGuides } from "@/components/sections/RelatedGuides";
 import { homeFaqItems } from "@/content/pages/faq";
 import { siteConfig } from "@/content/site/settings";
 
@@ -42,6 +43,7 @@ export default function HomePage() {
       <ComparisonTable />
       <LiveInDays />
       <PilotSection />
+      <RelatedGuides slugs={["what-delivery-apps-cost-restaurants", "move-regulars-to-direct-ordering", "doordash-alternatives-for-independent-restaurants"]} />
       <FAQAccordion heading="Questions owners ask us" items={homeFaqItems} />
       <div className="bg-cream pb-16 md:pb-24">
         <div className="mx-auto flex max-w-3xl flex-col gap-1.5 rounded-[22px] bg-cream-2 p-[22px]">

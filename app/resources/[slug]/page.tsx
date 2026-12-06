@@ -10,9 +10,32 @@ import { siteConfig } from "@/content/site/settings";
 import { resources } from "@/content/pages/resources";
 import type { ArticleBlock } from "@/components/sections/ResourceCard";
 
+/** Paragraph text with `[label](/path)` links. Internal paths use next/link. */
+function Inline({ text }: { text: string }) {
+  return (
+    <>
+      {text.split(/(\[[^\]]+\]\([^)]+\))/g).map((part, i) => {
+        const m = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+        return m ? (
+          <Link key={i} href={m[2]} className="text-green-deep underline underline-offset-2">
+            {m[1]}
+          </Link>
+        ) : (
+          part
+        );
+      })}
+    </>
+  );
+}
+
 function Block({ block }: { block: ArticleBlock }) {
   const text = "text-ink-2 leading-relaxed text-base";
-  if (typeof block === "string") return <p className={`${text} mb-6`}>{block}</p>;
+  if (typeof block === "string")
+    return (
+      <p className={`${text} mb-6`}>
+        <Inline text={block} />
+      </p>
+    );
   if ("h2" in block)
     return <h2 className="font-display text-2xl font-bold text-ink mt-12 mb-4">{block.h2}</h2>;
   if ("h3" in block)
@@ -24,7 +47,9 @@ function Block({ block }: { block: ArticleBlock }) {
     return (
       <List className={`${text} mb-6 pl-6 space-y-2 ${ordered ? "list-decimal" : "list-disc"}`}>
         {items.map((item, i) => (
-          <li key={i}>{item}</li>
+          <li key={i}>
+            <Inline text={item} />
+          </li>
         ))}
       </List>
     );
@@ -154,15 +179,33 @@ export default async function ResourceArticlePage({
         <h1 className="font-display text-3xl sm:text-4xl font-bold text-ink leading-tight mb-4">
           {resource.title}
         </h1>
-        <p className="text-lg text-ink-3 leading-relaxed mb-12">
+        <p className={`text-lg text-ink-3 leading-relaxed ${resource.byline ? "mb-4" : "mb-12"}`}>
           {resource.excerpt}
         </p>
+        {resource.byline && resource.date && (
+          <p className="text-sm text-ink-3 mb-12">
+            By{" "}
+            <Link href={siteConfig.founder.path} className="font-semibold text-ink underline underline-offset-2">
+              {siteConfig.founder.name}
+            </Link>
+            , {siteConfig.founder.jobTitle} of {siteConfig.name} · Last updated{" "}
+            <time dateTime={resource.date}>
+              {new Date(`${resource.date}T00:00:00Z`).toLocaleDateString("en-US", { dateStyle: "long", timeZone: "UTC" })}
+            </time>
+          </p>
+        )}
 
         <article className={`${proseClasses} prose-lg`}>
           {resource.body.map((block, i) => (
             <Block key={i} block={block} />
           ))}
         </article>
+
+        {resource.byline && (
+          <p className="mt-10 text-base text-ink-2">
+            <Inline text="Run your own numbers in the [savings calculator](/roi-calculator), or see [pricing](/pricing)." />
+          </p>
+        )}
 
         <div className="mt-16 pt-8 border-t border-line">
           <Link
