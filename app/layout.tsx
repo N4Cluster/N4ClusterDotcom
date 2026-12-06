@@ -42,9 +42,9 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: siteConfig.url,
-    title: `${siteConfig.name} | ${siteConfig.tagline}`,
-    description: siteConfig.description,
+    // No title/description/url here: they are not inherited per page, so a hardcoded
+    // value would show on every route. Next derives them from each page's own
+    // title, description and canonical.
     siteName: siteConfig.name,
     images: [
       {
@@ -57,8 +57,6 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.name} | ${siteConfig.tagline}`,
-    description: siteConfig.description,
     images: [siteConfig.ogImage],
   },
   robots: {
