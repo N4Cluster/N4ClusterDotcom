@@ -35,9 +35,15 @@ describe("sitemap", () => {
     }
   });
 
-  it("omits lastModified rather than claiming every page changed at build time", () => {
+  it("only sets lastModified from a real content date, never build time", () => {
     for (const entry of entries) {
-      expect(entry.lastModified).toBeUndefined();
+      const resource = resources.find((r) => entry.url === `${siteConfig.url}${r.href}`);
+      if (resource) {
+        expect(entry.lastModified).toBe(resource.date);
+        expect(resource.date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      } else {
+        expect(entry.lastModified).toBeUndefined();
+      }
     }
   });
 });

@@ -1,3 +1,4 @@
+import { JsonLd, breadcrumb } from "@/lib/jsonld";
 import type { Metadata } from "next";
 import { HeroCentered } from "@/components/sections/HeroCentered";
 import { CTASection } from "@/components/sections/CTASection";
@@ -91,6 +92,7 @@ const infra = [
 export default function PlatformPage() {
   return (
     <>
+      <JsonLd data={breadcrumb([["Platform", "/platform"]])} />
       <HeroCentered
         eyebrow="The platform"
         heading="One platform. Four things working together."

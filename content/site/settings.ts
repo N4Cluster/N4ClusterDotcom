@@ -22,7 +22,7 @@ export const siteConfig = {
   },
 
   social: {
-    twitter: "https://twitter.com/n4cluster",
+    twitter: "https://x.com/n4cluster",
     linkedin: "https://linkedin.com/company/n4cluster",
   },
 };

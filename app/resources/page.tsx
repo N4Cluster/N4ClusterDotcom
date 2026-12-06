@@ -1,5 +1,6 @@
 "use client";
 
+import { JsonLd, breadcrumb } from "@/lib/jsonld";
 import { useState } from "react";
 import { HeroCentered } from "@/components/sections/HeroCentered";
 import { ResourceCard } from "@/components/sections/ResourceCard";
@@ -18,6 +19,7 @@ export default function ResourcesPage() {
 
   return (
     <>
+      <JsonLd data={breadcrumb([["Resources", "/resources"]])} />
       <HeroCentered
         eyebrow="Resources"
         heading="Insights on the future of local commerce"

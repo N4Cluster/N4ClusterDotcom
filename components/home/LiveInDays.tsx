@@ -20,8 +20,8 @@ export function LiveInDays({ headingLevel: H = "h2" }: { headingLevel?: "h1" | "
             We do the setup. You approve it. We scope the exact steps and timing for your restaurant before you commit.
           </p>
           <div className="relative mt-2 h-[300px]">
-            <Image src="/images/stock/cafe-interior.jpg" alt="" width={600} height={600} className="absolute left-0 top-0 h-full w-[56%] rounded-3xl object-cover" />
-            <Image src="/images/stock/chef-lettuce.jpg" alt="" width={400} height={500} className="absolute right-0 top-10 h-[82%] w-[40%] rounded-3xl border-[6px] border-white object-cover" />
+            <Image src="/images/stock/cafe-interior.jpg" alt="Busy neighborhood café seen from above, with guests at the counter and on leather sofas" width={600} height={600} className="absolute left-0 top-0 h-full w-[56%] rounded-3xl object-cover" />
+            <Image src="/images/stock/chef-lettuce.jpg" alt="Smiling chef in an apron holding a lettuce leaf over one eye" width={400} height={500} className="absolute right-0 top-10 h-[82%] w-[40%] rounded-3xl border-[6px] border-white object-cover" />
           </div>
         </div>
         <ol className="flex min-w-0 flex-[1_1_520px] flex-col">

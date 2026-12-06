@@ -7,6 +7,7 @@ export const resources: Resource[] = [
     excerpt:
       "The shift toward platform dependency has cost local businesses more than margin. Here is what reclaiming the customer relationship actually means in practice.",
     href: "/resources/merchant-owned-commerce",
+    date: "2026-03-21",
     readTime: "5 min read",
     body: [
       "For the past decade, local businesses have traded ownership for convenience. Marketplace platforms promised reach, but the cost was the customer relationship itself. Today, merchants often have no idea who their customers are, what drives repeat behavior, or how to communicate with them directly.",
@@ -22,6 +23,7 @@ export const resources: Resource[] = [
     excerpt:
       "Most businesses are building on top of someone else's infrastructure without realizing the long-term cost. A closer look at what independent operating leverage looks like.",
     href: "/resources/infrastructure-vs-marketplace",
+    date: "2026-03-21",
     readTime: "6 min read",
     body: [
       "There is a fundamental difference between using a marketplace and building on infrastructure. A marketplace gives you access to customers, but the platform decides the terms. Infrastructure gives you the tools to build your own channel, on your own terms.",
@@ -38,6 +40,7 @@ export const resources: Resource[] = [
     excerpt:
       "Fragmented systems create invisible costs. Understanding how orchestration reduces operational friction and improves visibility across the order lifecycle.",
     href: "/resources/orchestration-in-local-commerce",
+    date: "2026-03-21",
     readTime: "5 min read",
     body: [
       "Most local businesses run on a patchwork of disconnected tools: one system for orders, another for delivery, another for payments, and yet another for customer communication. Each works in isolation. None of them talk to each other.",
@@ -53,6 +56,7 @@ export const resources: Resource[] = [
     excerpt:
       "AI in commerce is often oversold as automation. The more valuable application is helping operators make better decisions faster — without removing control.",
     href: "/resources/ai-for-operators",
+    date: "2026-03-21",
     readTime: "4 min read",
     body: [
       "The dominant narrative around AI in commerce is automation: remove the human, let the algorithm decide. But for local businesses, fully automated decision-making is often the wrong approach. The operator knows their business, their neighborhood, and their customers better than any model.",
@@ -67,6 +71,7 @@ export const resources: Resource[] = [
     excerpt:
       "Local commerce has network effects that are often underestimated. When merchant-owned engagement replaces marketplace-driven discovery, repeat behavior changes.",
     href: "/resources/neighborhood-demand",
+    date: "2026-03-21",
     readTime: "5 min read",
     body: [
       "Marketplace platforms treat every order as a new acquisition event. The customer opens the app, browses options, and the algorithm decides who gets visibility. This model benefits the platform, not the merchant.",
@@ -81,6 +86,7 @@ export const resources: Resource[] = [
     excerpt:
       "A practical framework for evaluating your current tools, identifying fragmentation, and building toward a more coherent operating infrastructure.",
     href: "/resources/local-commerce-stack",
+    date: "2026-03-21",
     readTime: "8 min read",
     body: [
       "Most local businesses accumulate tools over time without a coherent strategy. A POS system chosen five years ago. A delivery integration added during the pandemic. A loyalty program from a different vendor. The result is a stack that technically works but creates friction at every seam.",

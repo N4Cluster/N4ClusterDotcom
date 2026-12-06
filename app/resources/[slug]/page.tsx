@@ -1,3 +1,4 @@
+import { JsonLd, breadcrumb } from "@/lib/jsonld";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -5,6 +6,7 @@ import { ArrowLeft } from "lucide-react";
 import { proseClasses } from "@/lib/prose";
 import { Container } from "@/components/ui/Container";
 import { Badge } from "@/components/ui/Badge";
+import { siteConfig } from "@/content/site/settings";
 import { resources } from "@/content/pages/resources";
 
 function findResource(slug: string) {
@@ -43,7 +45,28 @@ export default async function ResourceArticlePage({
     notFound();
   }
 
+  const url = `${siteConfig.url}${resource.href}`;
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: resource.title,
+    description: resource.excerpt,
+    datePublished: resource.date,
+    dateModified: resource.date,
+    mainEntityOfPage: url,
+    image: `${siteConfig.url}/opengraph-image`,
+    author: { "@type": "Organization", name: siteConfig.name, url: siteConfig.url },
+    publisher: {
+      "@type": "Organization",
+      name: siteConfig.name,
+      logo: { "@type": "ImageObject", url: `${siteConfig.url}/brand/n4cluster-mark.svg` },
+    },
+  };
+
   return (
+    <>
+    <JsonLd data={articleSchema} />
+    <JsonLd data={breadcrumb([["Resources", "/resources"], [resource.title, resource.href]])} />
     <section className="bg-cream pt-12 pb-16 md:pt-16">
       <Container size="sm">
         <Link
@@ -90,5 +113,6 @@ export default async function ResourceArticlePage({
         </div>
       </Container>
     </section>
+    </>
   );
 }

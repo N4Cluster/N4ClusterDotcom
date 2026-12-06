@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { JsonLd, breadcrumb } from "@/lib/jsonld";
 import { Container } from "@/components/ui/Container";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { Badge } from "@/components/ui/Badge";
@@ -22,6 +23,7 @@ export default async function ContactPage({
   const restaurant = restaurantFromParam((await searchParams).restaurant);
   return (
     <>
+      <JsonLd data={breadcrumb([["Contact", "/contact"]])} />
       <section className="bg-cream pt-16 pb-20">
         <Container size="lg">
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
