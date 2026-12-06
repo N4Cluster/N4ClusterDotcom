@@ -1,8 +1,10 @@
+import { JsonLd, breadcrumb } from "@/lib/jsonld";
 import type { Metadata } from "next";
 import { HeroCentered } from "@/components/sections/HeroCentered";
 import { CTASection } from "@/components/sections/CTASection";
 import { Container } from "@/components/ui/Container";
 import { Check } from "lucide-react";
+import { siteConfig } from "@/content/site/settings";
 import { priceDisplay, protections } from "@/content/site/pricing";
 
 export const metadata: Metadata = {
@@ -41,9 +43,35 @@ const adjustmentFormula = [
   { label: "Exit right", value: "Available within 30 days of any material change notice" },
 ];
 
+const productSchema = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "N4Cluster",
+  applicationCategory: "BusinessApplication",
+  operatingSystem: "Web",
+  description:
+    "Commission-free online ordering, rewards, growth campaigns and delivery coordination for neighborhood restaurants.",
+  offers: {
+    "@type": "Offer",
+    price: "99.00",
+    priceCurrency: "USD",
+    description: `${priceDisplay.merchantFees}. No commission. ${priceDisplay.trial}.`,
+    priceSpecification: {
+      "@type": "UnitPriceSpecification",
+      price: "99.00",
+      priceCurrency: "USD",
+      billingDuration: 1,
+      unitCode: "MON",
+    },
+    url: `${siteConfig.url}/pricing`,
+  },
+};
+
 export default function PricingPage() {
   return (
     <>
+      <JsonLd data={breadcrumb([["Pricing", "/pricing"]])} />
+      <JsonLd data={productSchema} />
       <HeroCentered
         eyebrow="Pricing"
         heading="$99/month + $0.50 per order. No commission. Ever."

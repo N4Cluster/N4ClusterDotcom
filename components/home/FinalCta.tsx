@@ -22,7 +22,7 @@ export function FinalCta() {
           </div>
         </div>
         <div className="relative min-h-[380px] min-w-0 flex-[1_1_400px]">
-          <Image src="/images/stock/french-toast-raspberry.jpg" alt="" fill sizes="(min-width: 768px) 40vw, 100vw" className="object-cover" />
+          <Image src="/images/stock/french-toast-raspberry.jpg" alt="Stuffed French toast topped with raspberries and syrup" fill sizes="(min-width: 768px) 40vw, 100vw" className="object-cover" />
         </div>
       </div>
     </section>

@@ -1,3 +1,4 @@
+import { JsonLd, breadcrumb } from "@/lib/jsonld";
 import type { Metadata } from "next";
 import { FAQAccordion } from "@/components/sections/FAQAccordion";
 import { CTASection } from "@/components/sections/CTASection";
@@ -25,6 +26,7 @@ export default function FAQPage() {
 
   return (
     <>
+      <JsonLd data={breadcrumb([["FAQ", "/faq"]])} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}

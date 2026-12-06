@@ -1,3 +1,4 @@
+import { JsonLd, breadcrumb } from "@/lib/jsonld";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -23,6 +24,7 @@ export const metadata: Metadata = {
 export default function MissionPage() {
   return (
     <>
+      <JsonLd data={breadcrumb([["Mission", "/mission"]])} />
       {/*
         A. Hero. One dominant action, no price comparison, no carousel. The H1 is
         the brand's ownership headline and breaks across three lines naturally.

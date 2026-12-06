@@ -1,3 +1,4 @@
+import { JsonLd, breadcrumb } from "@/lib/jsonld";
 import type { Metadata } from "next";
 import { Container } from "@/components/ui/Container";
 import { Badge } from "@/components/ui/Badge";
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
 export default function ROICalculatorPage() {
   return (
     <>
+      <JsonLd data={breadcrumb([["ROI calculator", "/roi-calculator"]])} />
       {/* ponytail: compact hero so heading + calculator + result fit one desktop screen */}
       <section className="bg-cream pt-8 pb-6 md:pt-10 md:pb-8">
         <Container size="lg" className="text-center">

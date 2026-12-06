@@ -1,3 +1,4 @@
+import { JsonLd, breadcrumb } from "@/lib/jsonld";
 import type { Metadata } from "next";
 import { FeatureGrid } from "@/components/sections/FeatureGrid";
 import { CTASection } from "@/components/sections/CTASection";
@@ -45,6 +46,7 @@ const reasons = [
 export default function CareersPage() {
   return (
     <>
+      <JsonLd data={breadcrumb([["Careers", "/careers"]])} />
       <header className="bg-cream pt-16 md:pt-24 pb-10 md:pb-14">
         <Container size="md">
           <h1 className="font-display text-4xl md:text-5xl font-extrabold tracking-tight text-ink">

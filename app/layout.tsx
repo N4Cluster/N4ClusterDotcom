@@ -23,6 +23,7 @@ const bricolage = Bricolage_Grotesque({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
+  alternates: { canonical: "./" },
   title: {
     default: `${siteConfig.name} | ${siteConfig.tagline}`,
     template: `%s | ${siteConfig.name}`,
@@ -41,9 +42,9 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: siteConfig.url,
-    title: `${siteConfig.name} | ${siteConfig.tagline}`,
-    description: siteConfig.description,
+    // No title/description/url here: they are not inherited per page, so a hardcoded
+    // value would show on every route. Next derives them from each page's own
+    // title, description and canonical.
     siteName: siteConfig.name,
     images: [
       {
@@ -56,8 +57,6 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.name} | ${siteConfig.tagline}`,
-    description: siteConfig.description,
     images: [siteConfig.ogImage],
   },
   robots: {
@@ -71,7 +70,7 @@ const organizationSchema = {
   "@type": "Organization",
   name: "N4Cluster",
   url: siteConfig.url,
-  logo: `${siteConfig.url}/logo.png`,
+  logo: `${siteConfig.url}/brand/n4cluster-mark.svg`,
   description: siteConfig.description,
   sameAs: [siteConfig.social.twitter, siteConfig.social.linkedin],
 };

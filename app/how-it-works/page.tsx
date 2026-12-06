@@ -1,3 +1,4 @@
+import { JsonLd, breadcrumb } from "@/lib/jsonld";
 import type { Metadata } from "next";
 import { CTASection } from "@/components/sections/CTASection";
 import { LiveInDays } from "@/components/home/LiveInDays";
@@ -73,6 +74,7 @@ const summary = [
 export default function HowItWorksPage() {
   return (
     <>
+      <JsonLd data={breadcrumb([["How it works", "/how-it-works"]])} />
       <LiveInDays headingLevel="h1" />
 
       <section className="bg-cream py-16 md:py-24">

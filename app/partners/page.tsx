@@ -1,3 +1,4 @@
+import { JsonLd, breadcrumb } from "@/lib/jsonld";
 import type { Metadata } from "next";
 import { HeroCentered } from "@/components/sections/HeroCentered";
 import { FeatureGrid } from "@/components/sections/FeatureGrid";
@@ -43,6 +44,7 @@ const partnerTypes = [
 export default function PartnersPage() {
   return (
     <>
+      <JsonLd data={breadcrumb([["Partners", "/partners"]])} />
       <HeroCentered
         eyebrow="Partners"
         heading="Partner with the infrastructure layer for local commerce"
