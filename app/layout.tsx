@@ -68,9 +68,12 @@ export const metadata: Metadata = {
 const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
+  "@id": `${siteConfig.url}/#organization`,
   name: "N4Cluster",
   url: siteConfig.url,
-  logo: `${siteConfig.url}/brand/n4cluster-mark.svg`,
+  // Square PNG (app/apple-icon.tsx): SVG logos are poorly supported by search engines.
+  logo: `${siteConfig.url}/apple-icon`,
+  founder: { "@id": `${siteConfig.url}${siteConfig.founder.path}` },
   description: siteConfig.description,
   sameAs: [siteConfig.social.twitter, siteConfig.social.linkedin],
 };

@@ -1,6 +1,10 @@
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 
+// Next adds noindex for 404s; without this the inherited root robots tag and
+// canonical ("./" resolves to /_not-found) contradict it.
+export const metadata = { robots: { index: false, follow: false }, alternates: { canonical: null } };
+
 export default function NotFound() {
   return (
     <section className="bg-cream min-h-[70vh] flex items-center">
