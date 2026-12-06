@@ -49,11 +49,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // `lastModified` comes only from a real content date (articles). Static pages
   // omit it: the only value available is build time, which would claim every page
   // changed on every deploy. An absent value beats a uniformly false one.
-  // changeFrequency/priority are ignored by Google; kept for other crawlers.
   return allRoutes.map(({ route, lastModified }) => ({
     url: `${base}${route}`,
     ...(lastModified && { lastModified }),
-    changeFrequency: route === "" ? "weekly" : "monthly",
-    priority: route === "" ? 1 : route.startsWith("/resources/") ? 0.6 : 0.8,
   }));
 }

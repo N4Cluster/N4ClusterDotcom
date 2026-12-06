@@ -1,9 +1,10 @@
+import Link from "next/link";
 import { TRIAL_DAYS } from "@/content/site/pricing";
 
 const cols = ["Marketplace apps", "Flat-fee ordering SaaS", "N4Cluster"] as const;
 const rows: { label: string; cells: [string, string, string] }[] = [
-  { label: "Cost on a $40 order", cells: ["Up to $12.00 (20–30%)", "Card processing, plus the monthly bill", "Card processing plus our fixed per-order fee"] },
-  { label: "Monthly fee", cells: ["Varies", "Typically $300–500", `Fixed, first ${TRIAL_DAYS} days free`] },
+  { label: "Cost on a $40 order", cells: ["$6.00–$12.00 (15–30% on delivery plans)", "Card processing, plus the monthly bill", "Card processing plus our fixed per-order fee"] },
+  { label: "Monthly fee", cells: ["Varies", "Varies by provider", `Fixed, first ${TRIAL_DAYS} days free`] },
   { label: "Who owns the customer", cells: ["The app", "You", "You — copy on request"] },
   { label: "Whose brand guests see", cells: ["Theirs", "Yours", "Yours"] },
   { label: "Delivery", cells: ["Inside the commission", "Varies by provider", "We dispatch and track it"] },
@@ -16,7 +17,7 @@ export function ComparisonTable() {
       <div className="mb-11 max-w-[820px]">
         <div className="mb-3.5 text-sm font-bold uppercase tracking-[0.08em] text-red">Three ways to sell online</div>
         <h2 className="font-display text-[clamp(38px,5vw,64px)] font-extrabold leading-none tracking-[-0.035em]">
-          Apps take 20–30% of every order and flat-fee software bills you every month. We take no commission.
+          Apps take up to 30% of every order and flat-fee software bills you every month. We take no commission.
         </h2>
       </div>
 
@@ -67,7 +68,9 @@ export function ComparisonTable() {
       </div>
 
       <p className="mt-4 text-[13px] text-muted">
-        Commission and SaaS pricing vary by provider. N4Cluster&apos;s exact fees are on the pricing page.
+        Commission and SaaS pricing vary by provider. N4Cluster&apos;s exact fees are on the{" "}
+        <Link href="/pricing" className="underline underline-offset-2">pricing page</Link>; the published app rates are in{" "}
+        <Link href="/resources/what-delivery-apps-cost-restaurants" className="underline underline-offset-2">what delivery apps cost restaurants</Link>.
       </p>
     </section>
   );

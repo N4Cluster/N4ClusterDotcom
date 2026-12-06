@@ -2,7 +2,7 @@ export const siteConfig = {
   name: "N4Cluster",
   tagline: "Commission-free online ordering for neighborhood restaurants",
   description:
-    "N4Cluster gives neighborhood restaurants their own online ordering site, delivery coordination and tools to bring regulars back, for a flat monthly fee with no commission.",
+    "N4Cluster gives neighborhood restaurants their own online ordering site, delivery coordination and tools to bring regulars back. $99 a month plus $0.50 per order, no commission.",
   url: "https://www.n4cluster.com",
   ogImage: "https://www.n4cluster.com/opengraph-image",
 
@@ -20,6 +20,9 @@ export const siteConfig = {
     phoneHref: "tel:+16292901191",
     founderLine: "Call or text (629) 290-1191 — a founder answers.",
   },
+
+  /** Named author for articles and the Person node in structured data. */
+  founder: { name: "Prerana Shah", jobTitle: "Co-founder", path: "/about#prerana-shah" },
 
   social: {
     twitter: "https://x.com/n4cluster",

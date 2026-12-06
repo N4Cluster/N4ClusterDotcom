@@ -11,6 +11,7 @@ export const footerLinks = [
   {
     heading: "Resources",
     links: [
+      { label: "Guides for owners", href: "/resources" },
       { label: "Savings calculator", href: "/roi-calculator" },
       { label: "FAQ", href: "/faq" },
     ],
