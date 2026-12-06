@@ -29,7 +29,7 @@ export const faqItems: FAQItem[] = [
   {
     question: "How is N4Cluster different from marketplace delivery platforms?",
     answer:
-      "Marketplaces typically take 20–30% commission on every order and keep the customer relationship. N4Cluster charges one fixed, published price instead of a share of your revenue, with no commission, ever. You take orders under your own brand and domain, and the customer and order information from those orders is available to you. Card processing and any delivery charges are separate from N4Cluster's fees.",
+      "Marketplaces typically take 15–30% commission on every order and keep the customer relationship. N4Cluster charges one fixed, published price instead of a share of your revenue, with no commission, ever. You take orders under your own brand and domain, and the customer and order information from those orders is available to you. Card processing and any delivery charges are separate from N4Cluster's fees.",
   },
   {
     question: "Do I have to quit DoorDash or Uber Eats?",

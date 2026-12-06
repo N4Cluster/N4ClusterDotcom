@@ -23,6 +23,8 @@ export interface Resource {
   metaTitle?: string;
   /** Search-result description, aim for 130-150 characters. Falls back to `excerpt`. */
   metaDescription?: string;
+  /** Show the founder byline and "last updated" date under the title. */
+  byline?: boolean;
   body?: ArticleBlock[];
 }
 

@@ -12,18 +12,18 @@ import { resources, resourceCategories } from "@/content/pages/resources";
 export default function ResourcesPage() {
   const [activeCategory, setActiveCategory] = useState("All");
 
+  // Newest first: the practical owner guides (2026-12) lead the older essays.
+  const sorted = [...resources].sort((a, b) => (b.date ?? "").localeCompare(a.date ?? ""));
   const filtered =
-    activeCategory === "All"
-      ? resources
-      : resources.filter((r) => r.category === activeCategory);
+    activeCategory === "All" ? sorted : sorted.filter((r) => r.category === activeCategory);
 
   return (
     <>
       <JsonLd data={breadcrumb([["Resources", "/resources"]])} />
       <HeroCentered
         eyebrow="Resources"
-        heading="Insights on the future of local commerce"
-        subheading="Practical thinking on owning your customers, keeping your margin, neighborhood demand, and growth tools that wait for your OK."
+        heading="Guides for restaurant owners"
+        subheading="What delivery apps cost, how to take orders without a commission, and how to bring your regulars back to ordering direct."
         primaryCta={{ label: "Subscribe for Updates", href: "#newsletter" }}
       />
 

@@ -1,3 +1,4 @@
+import { RelatedGuides } from "@/components/sections/RelatedGuides";
 import { JsonLd, breadcrumb } from "@/lib/jsonld";
 import type { Metadata } from "next";
 import { Container } from "@/components/ui/Container";
@@ -30,6 +31,7 @@ export default function ROICalculatorPage() {
         </Container>
       </section>
       <ROICalculator />
+      <RelatedGuides slugs={["what-delivery-apps-cost-restaurants", "flat-fee-vs-commission-pricing", "move-regulars-to-direct-ordering"]} />
     </>
   );
 }

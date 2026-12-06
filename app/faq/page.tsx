@@ -1,3 +1,4 @@
+import { RelatedGuides } from "@/components/sections/RelatedGuides";
 import { JsonLd, breadcrumb } from "@/lib/jsonld";
 import type { Metadata } from "next";
 import { FAQAccordion } from "@/components/sections/FAQAccordion";
@@ -44,6 +45,8 @@ export default function FAQPage() {
       </section>
 
       <FAQAccordion items={faqItems} />
+
+      <RelatedGuides slugs={["take-online-orders-without-commission", "flat-fee-vs-commission-pricing", "what-delivery-apps-cost-restaurants"]} />
 
       <CTASection
         heading="Still have questions?"
