@@ -109,9 +109,8 @@ export const resources: Resource[] = [
     metaDescription: "Practical ways to bring regulars from delivery apps to your own ordering site: bag inserts, QR codes, rewards and more. Start this week.",
     date: "2026-12-06",
     readTime: "6 min read",
+    byline: true,
     body: [
-      "By Prerana Shah, Co-founder of N4Cluster. Last updated: December 6, 2026.",
-      "\"I'm building N4Cluster so restaurants can take orders directly from their regulars, without paying a commission on every sale.\"",
       "If a regular orders from you through a delivery app, you pay the app's commission every time, for a customer who already knew where to find you. Moving those customers to direct orders is the fastest way to keep more of each sale, and you can start this week.",
       { h2: "Keep the apps for discovery. Convert the regulars." },
       "Delivery apps are good at one thing: putting you in front of people who have never heard of you. That is worth paying for. It is much harder to justify the same fee on someone who orders from you every Friday. In our view, the sensible split is to let apps find new customers and to give the regulars a better way to order from you directly.",
@@ -140,7 +139,7 @@ export const resources: Resource[] = [
       },
       "Reports commonly describe early movement within a month or two and a meaningful shift over several months of steady effort. Treat that as a rough guide, not a promise.",
       { h2: "Do the math on one regular" },
-      "A customer who orders $40 twice a month through an app that takes 25% costs you about $20 a month in commission. The same orders direct cost a fraction of that. Run your own numbers in our savings calculator.",
+      "A customer who orders $40 twice a month through an app that takes 25% costs you about $20 a month in commission. The same orders direct cost a fraction of that. Run your own numbers in our [savings calculator](/roi-calculator), and see [what delivery apps charge](/resources/what-delivery-apps-cost-restaurants).",
     ],
   },
   {
@@ -153,11 +152,10 @@ export const resources: Resource[] = [
     metaDescription: "What delivery apps really cost a restaurant, with published commission rates, a worked example and the fees people forget. See the math.",
     date: "2026-12-06",
     readTime: "6 min read",
+    byline: true,
     body: [
-      "By Prerana Shah, Co-founder of N4Cluster. Last updated: December 6, 2026.",
-      "\"I'm building N4Cluster so restaurants can take orders directly from their regulars, without paying a commission on every sale.\"",
       "Delivery apps charge restaurants a commission of roughly 15% to 30% of each order on their main delivery plans, with a lower rate for pickup. The exact figure depends on the app, the plan you choose and the market. Grubhub publishes a lower marketing commission, but delivery is a separate fee.",
-      { h2: "Published commission rates" },
+      { h2: "What commission do DoorDash, Uber Eats and Grubhub charge?" },
       {
         table: {
           caption:
@@ -182,14 +180,14 @@ export const resources: Resource[] = [
           ],
         },
       },
-      { h2: "Costs that are not in the headline rate" },
+      { h2: "What costs are not in the headline rate?" },
       "The commission is not the whole bill. Grubhub's published rate is a marketing commission with a separate delivery fee, so its total is higher than the headline number. DoorDash's pricing page says there is no payment processing fee on the commission, while its own direct-ordering tool says standard processing fees apply. Check the full fee schedule for your market before you compare totals.",
       { h2: "Direct ordering has costs too" },
       "Fair comparisons show both sides. With N4Cluster, the restaurant pays $99 a month plus $0.50 per order, with no commission. The diner pays a $0.99 fee. Card processing is a separate cost and its rate varies, so check it before you sign with anyone. For reference, Uber Eats quotes 2.5% plus $0.29 per order for processing on its own Webshop product. At 400 orders a month the platform fee is $99 plus $200, or $299.",
       { h2: "When the apps are still worth it" },
-      "Apps are good at finding new customers. In our view they are worth keeping for discovery, while your regulars order direct.",
+      "Apps are good at finding new customers. In our view they are worth keeping for discovery, while your regulars order direct. See also [DoorDash alternatives for independent restaurants](/resources/doordash-alternatives-for-independent-restaurants).",
       { h2: "Work out your own number" },
-      "Your average order and monthly volume change the answer. Use the savings calculator on this site with your own figures.",
+      "Your average order and monthly volume change the answer. Use the [savings calculator](/roi-calculator) on this site with your own figures.",
       { h2: "Sources" },
       "Rates and fees were read from each company's own pages on December 6, 2026. None of the pages shows a last-updated date, and rates vary by plan and market, so confirm on the source before you decide.",
       {
@@ -214,11 +212,10 @@ export const resources: Resource[] = [
     metaDescription: "The main ways to take online orders without paying commission, what each really costs and how to choose. Compare your options here.",
     date: "2026-12-06",
     readTime: "5 min read",
+    byline: true,
     body: [
-      "By Prerana Shah, Co-founder of N4Cluster. Last updated: December 6, 2026.",
-      "\"I'm building N4Cluster so restaurants can take orders directly from their regulars, without paying a commission on every sale.\"",
       "You can take online orders without paying a commission. The question is what you pay instead, in money, setup time and attention. These are the main routes.",
-      { h2: "Your options" },
+      { h2: "How can you take online orders without paying commission?" },
       {
         table: {
           head: ["Option", "How you pay", "Good for", "Watch out for"],
@@ -240,7 +237,7 @@ export const resources: Resource[] = [
         ],
       },
       { h2: "Where N4Cluster fits" },
-      "N4Cluster is one option: your own ordering site, rewards and delivery coordination for $99 a month plus $0.50 per order, no commission, with a 30-day trial. See the pricing page for everything that is and is not included.",
+      "N4Cluster is one option: your own ordering site, rewards and delivery coordination for $99 a month plus $0.50 per order, no commission, with a 30-day trial. See the [pricing page](/pricing) for everything that is and is not included, or see how [commission-free online ordering](/) works. For the marketplaces' own fees, read [what delivery apps cost restaurants](/resources/what-delivery-apps-cost-restaurants).",
     ],
   },
   {
@@ -253,12 +250,11 @@ export const resources: Resource[] = [
     metaDescription: "What DoorDash, Uber Eats and Grubhub publish for restaurant fees, what their direct tools cost, and other ways to take orders. Compare.",
     date: "2026-12-06",
     readTime: "7 min read",
+    byline: true,
     body: [
-      "By Prerana Shah, Co-founder of N4Cluster. Last updated: December 6, 2026.",
-      "\"I'm building N4Cluster so restaurants can take orders directly from their regulars, without paying a commission on every sale.\"",
       "Most independent restaurants do not need to replace DoorDash. They need a way to keep the customers who already know them. That is the real question behind 'DoorDash alternatives': what else can you set up so a regular does not pay a marketplace fee on every order? This guide lays out what the big three publish, what their own direct-ordering tools cost, and the other routes.",
       "Disclosure: N4Cluster is one of the options below. We list our own fees next to everyone else's.",
-      { h2: "What the three big marketplaces publish" },
+      { h2: "What do DoorDash, Uber Eats and Grubhub charge restaurants?" },
       "Rates below are the ones each company shows on its own US restaurant pricing page, checked on December 6, 2026. They vary by plan and market, and the companies change them, so confirm on the source before you decide.",
       {
         table: {
@@ -307,7 +303,7 @@ export const resources: Resource[] = [
         ],
       },
       { h2: "Our view" },
-      "This is opinion, not fact: marketplaces are good at finding new customers, and most restaurants are better off keeping them for that while moving regulars to an ordering site they own. If you want a plan for that, read how to move your regulars from delivery apps to direct orders, and use the savings calculator with your own numbers.",
+      "This is opinion, not fact: marketplaces are good at finding new customers, and most restaurants are better off keeping them for that while moving regulars to an ordering site they own. If you want a plan for that, read [how to move your regulars from delivery apps to direct orders](/resources/move-regulars-to-direct-ordering), and use the [savings calculator](/roi-calculator) with your own numbers.",
       { h2: "Sources" },
       "Read from each company's own pages on December 6, 2026. None of the pages shows a last-updated date.",
       {
@@ -332,11 +328,10 @@ export const resources: Resource[] = [
     metaDescription: "Flat fee, commission or per-order pricing? See how each model scales with your sales, with a worked example and questions to ask first.",
     date: "2026-12-06",
     readTime: "5 min read",
+    byline: true,
     body: [
-      "By Prerana Shah, Co-founder of N4Cluster. Last updated: December 6, 2026.",
-      "\"I'm building N4Cluster so restaurants can take orders directly from their regulars, without paying a commission on every sale.\"",
       "Online ordering is priced in three basic ways. They behave very differently as your sales grow, so it is worth knowing which one you are signing up for.",
-      { h2: "The three models" },
+      { h2: "What are the three ways online ordering is priced?" },
       {
         table: {
           head: ["Model", "What you pay", "As sales grow", "Best when"],
@@ -358,7 +353,7 @@ export const resources: Resource[] = [
           "What changes if my volume doubles?",
         ],
       },
-      "Our own pricing is $99 a month plus $0.50 per order with no commission, a $0.99 diner fee, and a 30-day trial. Details are on the pricing page.",
+      "Our own pricing is $99 a month plus $0.50 per order with no commission, a $0.99 diner fee, and a 30-day trial. Details are on the [pricing page](/pricing). For published marketplace rates, see [what delivery apps cost restaurants](/resources/what-delivery-apps-cost-restaurants).",
     ],
   },
 ];

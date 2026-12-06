@@ -5,7 +5,8 @@ import { CTASection } from "@/components/sections/CTASection";
 import { Container } from "@/components/ui/Container";
 import { Check } from "lucide-react";
 import { siteConfig } from "@/content/site/settings";
-import { priceDisplay, protections } from "@/content/site/pricing";
+import { MONTHLY_FEE, PER_ORDER_FEE, priceDisplay, protections } from "@/content/site/pricing";
+import { RelatedGuides } from "@/components/sections/RelatedGuides";
 
 export const metadata: Metadata = {
   title: "Pricing — $99/Month + $0.50 Per Order. No Commission. Ever.",
@@ -432,6 +433,40 @@ export default function PricingPage() {
           </div>
         </Container>
       </section>
+
+      <section className="bg-cream py-12 md:py-16">
+        <Container size="lg">
+          <h2 className="font-display text-2xl font-bold text-ink mb-2">What it comes to at your volume</h2>
+          <p className="text-sm text-ink-3 mb-5 max-w-2xl">
+            The {priceDisplay.monthly} platform fee is spread across your orders, so the cost per order falls as you grow. Card processing is separate and not included.
+          </p>
+          <div className="overflow-x-auto rounded-2xl border border-line bg-white">
+            <table className="w-full text-left text-sm">
+              <thead className="bg-cream-3 text-ink">
+                <tr>
+                  <th scope="col" className="px-4 py-3 font-semibold">Orders per month</th>
+                  <th scope="col" className="px-4 py-3 font-semibold">N4Cluster fees per month</th>
+                  <th scope="col" className="px-4 py-3 font-semibold">Per order</th>
+                </tr>
+              </thead>
+              <tbody className="text-ink-2">
+                {[100, 400, 1000].map((n) => {
+                  const total = MONTHLY_FEE + PER_ORDER_FEE * n;
+                  return (
+                    <tr key={n} className="border-t border-line">
+                      <td className="px-4 py-3">{n.toLocaleString("en-US")}</td>
+                      <td className="px-4 py-3">${total.toFixed(2)}</td>
+                      <td className="px-4 py-3">${(total / n).toFixed(2)}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </Container>
+      </section>
+
+      <RelatedGuides slugs={["flat-fee-vs-commission-pricing", "what-delivery-apps-cost-restaurants", "doordash-alternatives-for-independent-restaurants"]} />
 
       <CTASection
         heading="Ready to run the numbers for your restaurant?"
