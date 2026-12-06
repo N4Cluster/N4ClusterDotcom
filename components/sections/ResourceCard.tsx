@@ -2,6 +2,16 @@ import Link from "next/link";
 import { Badge } from "@/components/ui/Badge";
 import { ArrowRight } from "lucide-react";
 
+/** A plain string is a paragraph. Everything else is an explicit block. */
+export type ArticleBlock =
+  | string
+  | { h2: string }
+  | { h3: string }
+  | { ul: string[] }
+  | { ol: string[] }
+  | { sources: { label: string; href: string; note?: string }[] }
+  | { table: { head: string[]; rows: string[][]; caption?: string } };
+
 export interface Resource {
   category: string;
   title: string;
@@ -9,7 +19,11 @@ export interface Resource {
   href: string;
   date?: string;
   readTime?: string;
-  body?: string[];
+  /** Search-result title, without the " | N4Cluster" suffix the layout adds. Aim for 48 or fewer so the whole title is 60 or fewer. Falls back to `title`. */
+  metaTitle?: string;
+  /** Search-result description, aim for 130-150 characters. Falls back to `excerpt`. */
+  metaDescription?: string;
+  body?: ArticleBlock[];
 }
 
 interface ResourceCardProps {
