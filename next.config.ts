@@ -48,6 +48,15 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
   },
+  // Six thin March articles were merged into three. Permanent redirects keep old links working.
+  async redirects() {
+    const to = (slugs: string[], dest: string) =>
+      slugs.map((s) => ({ source: `/resources/${s}`, destination: `/resources/${dest}`, permanent: true }));
+    return [
+      ...to(["merchant-owned-commerce", "infrastructure-vs-marketplace", "neighborhood-demand"], "own-your-ordering-channel"),
+      ...to(["orchestration-in-local-commerce", "local-commerce-stack"], "restaurant-ordering-stack"),
+    ];
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

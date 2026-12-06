@@ -2,104 +2,6 @@ import type { Resource } from "@/components/sections/ResourceCard";
 
 export const resources: Resource[] = [
   {
-    category: "Insights",
-    title: "Why merchant-owned commerce matters more than ever",
-    excerpt:
-      "The shift toward platform dependency has cost local businesses more than margin. Here is what reclaiming the customer relationship actually means in practice.",
-    href: "/resources/merchant-owned-commerce",
-    date: "2026-03-21",
-    readTime: "5 min read",
-    body: [
-      "For the past decade, local businesses have traded ownership for convenience. Marketplace platforms promised reach, but the cost was the customer relationship itself. Today, merchants often have no idea who their customers are, what drives repeat behavior, or how to communicate with them directly.",
-      "This is not just a margin problem. When a platform owns the customer, the merchant becomes a fulfillment node. Pricing, visibility, and promotion decisions are made by the platform, not the operator. Over time, this erodes the merchant's ability to build a brand, retain loyalty, or grow on their own terms.",
-      "Merchant-owned commerce is the alternative. It means owning the ordering experience, the customer data, and the relationship. It means having the ability to run promotions, adjust pricing, and communicate directly without paying a toll to a third party.",
-      "The shift does not require building everything from scratch. Infrastructure like N4Cluster gives merchants the tools to operate independently while still benefiting from shared logistics, neighborhood-level demand, and AI-driven growth. The difference is that the merchant stays in control.",
-      "Reclaiming the customer relationship is not a trend. It is the foundation of sustainable local commerce. Businesses that own their channels today will be the ones that compound growth tomorrow.",
-    ],
-  },
-  {
-    category: "Insights",
-    title: "Infrastructure versus marketplace dependency",
-    excerpt:
-      "Most businesses are building on top of someone else's infrastructure without realizing the long-term cost. A closer look at what independent operating leverage looks like.",
-    href: "/resources/infrastructure-vs-marketplace",
-    date: "2026-03-21",
-    readTime: "6 min read",
-    body: [
-      "There is a fundamental difference between using a marketplace and building on infrastructure. A marketplace gives you access to customers, but the platform decides the terms. Infrastructure gives you the tools to build your own channel, on your own terms.",
-      "Most local businesses default to marketplaces because they are easy to join. But ease of entry comes with hidden costs: commission rates that compress margins, customer data that stays with the platform, and algorithmic visibility that can change overnight.",
-      "The infrastructure model is different. Instead of renting access to someone else's audience, you build your own. You own the storefront, the ordering flow, the customer data, and the brand experience. The infrastructure provider gives you the technology stack, but you keep the value.",
-      "This is not about rejecting marketplaces entirely. Many businesses will continue to use them as one channel among several. The question is whether your primary revenue channel is something you own or something you rent.",
-      "Independent operating leverage means having the ability to grow without increasing your dependency on a third party. It means your marketing spend builds your brand, not the platform's. It means your repeat customers come back to you, not to the marketplace.",
-      "The businesses that understand this distinction early will have a structural advantage. Those that don't will find themselves paying more for less over time.",
-    ],
-  },
-  {
-    category: "Insights",
-    title: "The role of orchestration in local commerce",
-    excerpt:
-      "Fragmented systems create invisible costs. Understanding how orchestration reduces operational friction and improves visibility across the order lifecycle.",
-    href: "/resources/orchestration-in-local-commerce",
-    date: "2026-03-21",
-    readTime: "5 min read",
-    body: [
-      "Most local businesses run on a patchwork of disconnected tools: one system for orders, another for delivery, another for payments, and yet another for customer communication. Each works in isolation. None of them talk to each other.",
-      "This fragmentation creates invisible costs. Orders get lost between systems. Delivery status is unclear. Customer issues take longer to resolve because information is scattered across multiple dashboards. Staff spend time on manual coordination that should be automated.",
-      "Orchestration is the layer that connects everything. It sits between the merchant's storefront and the operational systems that fulfill orders. It routes orders to the right kitchen, assigns delivery to the right partner, tracks status in real time, and surfaces exceptions before they become problems.",
-      "The value of orchestration is not just efficiency. It is visibility. When every order flows through a single orchestration layer, the merchant can see exactly what is happening at every stage. They can identify bottlenecks, measure performance, and make decisions based on data instead of intuition.",
-      "N4Cluster is built on this principle. It connects your menu, delivery partners, payments, and customer-facing channels into a single operational flow. The result is less friction, fewer errors, and more time for merchants to focus on what they do best.",
-    ],
-  },
-  {
-    category: "Insights",
-    title: "AI that supports operators instead of replacing judgment",
-    excerpt:
-      "AI in commerce is often oversold as automation. The more valuable application is helping operators make better decisions faster — without removing control.",
-    href: "/resources/ai-for-operators",
-    date: "2026-03-21",
-    readTime: "4 min read",
-    body: [
-      "The dominant narrative around AI in commerce is automation: remove the human, let the algorithm decide. But for local businesses, fully automated decision-making is often the wrong approach. The operator knows their business, their neighborhood, and their customers better than any model.",
-      "The more valuable application of AI is decision support. Instead of replacing the operator's judgment, AI should enhance it. Surface the right data at the right time. Identify patterns that are hard to see manually. Suggest actions, but let the operator decide.",
-      "This is the philosophy behind N4Cluster's win-back campaigns. They look at order patterns and customer behavior to suggest which regulars to bring back. But nothing goes out without the merchant's OK. Pricing, promotions, and operations never change autonomously.",
-      "The guardrail is simple: nothing goes out without the merchant's OK. And your customer data is yours — we'll send you a copy whenever you ask.",
-    ],
-  },
-  {
-    category: "Insights",
-    title: "How neighborhood demand compounds over time",
-    excerpt:
-      "Local commerce has network effects that are often underestimated. When merchant-owned engagement replaces marketplace-driven discovery, repeat behavior changes.",
-    href: "/resources/neighborhood-demand",
-    date: "2026-03-21",
-    readTime: "5 min read",
-    body: [
-      "Marketplace platforms treat every order as a new acquisition event. The customer opens the app, browses options, and the algorithm decides who gets visibility. This model benefits the platform, not the merchant.",
-      "Neighborhood demand works differently. When customers order directly from a merchant's own channel, the relationship is between the customer and the business, not the customer and the platform. Repeat behavior is driven by the merchant's brand, quality, and engagement, not by algorithmic placement.",
-      "This creates a compounding effect. Each satisfied direct order increases the likelihood of a repeat order. Each repeat order reduces acquisition cost. Over time, the merchant builds a base of loyal customers who come back because they want to, not because an algorithm showed them a coupon.",
-      "This is the network effect that marketplaces capture for themselves. With merchant-owned infrastructure, the value stays local. The merchants grow, the neighborhood grows, and the customers get a better experience without the platform tax.",
-    ],
-  },
-  {
-    category: "Playbooks",
-    title: "Designing a better local commerce stack",
-    excerpt:
-      "A practical framework for evaluating your current tools, identifying fragmentation, and building toward a more coherent operating infrastructure.",
-    href: "/resources/local-commerce-stack",
-    date: "2026-03-21",
-    readTime: "8 min read",
-    body: [
-      "Most local businesses accumulate tools over time without a coherent strategy. A POS system chosen five years ago. A delivery integration added during the pandemic. A loyalty program from a different vendor. The result is a stack that technically works but creates friction at every seam.",
-      "The first step toward a better stack is auditing what you have. List every tool involved in the order lifecycle, from the moment a customer places an order to the moment it is fulfilled and paid for. Note where data moves between systems, where manual steps are required, and where information gets lost.",
-      "The second step is identifying the cost of fragmentation. How much time does staff spend on manual coordination? How often do orders fall through the cracks between systems? How much visibility do you lose because data lives in silos? These costs are often invisible but significant.",
-      "The third step is defining what a coherent stack looks like for your business. The goal is not to replace everything at once. It is to identify the critical integration points where a single orchestration layer would eliminate the most friction.",
-      "For most operators, the highest-value integration points are: order ingestion (bringing all channels into one flow), delivery assignment (routing to the right partner automatically), and customer communication (sending status updates without manual intervention).",
-      "A platform like N4Cluster is designed to sit at these integration points. It brings ordering, delivery, and payments into a single flow, alongside the tools you already use. You keep the tools that work. You replace the manual glue with automated orchestration.",
-      "The final step is measuring improvement. Track order completion rates, average fulfillment time, customer complaint frequency, and staff time spent on coordination. These metrics will tell you whether your stack is getting more coherent or more fragmented over time.",
-      "Building a better stack is not a one-time project. It is an ongoing practice of reducing friction, improving visibility, and maintaining control over your operations. The businesses that invest in this practice will operate more efficiently and grow more sustainably than those that don't.",
-    ],
-  },
-  {
     category: "Playbooks",
     title: "How to move your regulars from delivery apps to direct orders",
     excerpt:
@@ -432,6 +334,123 @@ export const resources: Resource[] = [
         ],
       },
       "Our own pricing is $99 a month plus $0.50 per order with no commission, a $0.99 diner fee, and a 30-day trial. Details are on the [pricing page](/pricing), and you can try your own numbers in the [savings calculator](/roi-calculator).",
+    ],
+  },
+  {
+    category: "Insights",
+    title: "Why owning your ordering channel matters",
+    excerpt:
+      "Marketplaces rent you customers; your own channel keeps them. What you gain, what it costs, and how to split orders between the two.",
+    href: "/resources/own-your-ordering-channel",
+    metaTitle: "Own Your Restaurant's Ordering Channel",
+    metaDescription: "What a restaurant gains by owning its ordering channel: the customer list, the brand and the margin. Plus the tradeoffs and how to split orders.",
+    date: "2026-12-06",
+    readTime: "5 min read",
+    byline: true,
+    body: [
+      "A restaurant that owns its ordering channel keeps three things a marketplace keeps for itself: the customer relationship, the brand experience and a bigger share of each sale. The tradeoff is that you have to bring your regulars to it. Most restaurants do best with both: apps to be found, their own channel for the people who already know them.",
+      { h2: "What does a marketplace keep, and what do you keep on your own channel?" },
+      {
+        table: {
+          head: ["", "On a marketplace app", "On your own ordering channel"],
+          rows: [
+            ["The customer relationship", "Held by the app", "Yours"],
+            ["How your brand looks", "The app's layout and rules", "Your name, menu and photos"],
+            ["What you pay", "A percentage of every order", "Usually fixed fees, such as a monthly fee or a fee per order"],
+            ["Finding new customers", "A real strength of the apps", "You bring the customers yourself"],
+            ["The terms", "Set, and changed, by the app", "Set by your contract with the vendor"],
+          ],
+        },
+      },
+      { h2: "What does that difference cost on a single regular?" },
+      "This is an illustration, not a forecast. A customer who orders $40 twice a month through an app that takes 25% costs you about $20 a month in commission, or $240 a year. Fifty regulars like that would be about $12,000 a year. The published rates differ by app and plan; see [what delivery apps cost restaurants](/resources/what-delivery-apps-cost-restaurants) for the ones we could read.",
+      { h2: "Why do repeat customers matter more than new ones?" },
+      "In our view, a regular is the cheapest customer you will ever serve. You have already earned them, so every repeat order that goes direct keeps more of the sale and builds a customer list you can reach yourself. Marketplaces work the other way: each order starts with the app choosing who gets seen.",
+      { h2: "What does owning the channel not solve?" },
+      {
+        ul: [
+          "Discovery. Apps are good at putting you in front of people who have never heard of you, so most restaurants keep them for that.",
+          "Effort. Your regulars will not move on their own. You have to point them to your site and give them a reason to use it.",
+          "Cost. Card processing applies to online orders whoever runs the site, and a platform still charges its own fees.",
+        ],
+      },
+      { h2: "How do you start?" },
+      {
+        ol: [
+          "Compare the options at your real volume. [Online ordering without commission](/resources/take-online-orders-without-commission) lays out the routes.",
+          "Check the details: who owns the customer list, and what the contract says.",
+          "Keep the apps for discovery and move your regulars with [a four-week plan](/resources/move-regulars-to-direct-ordering).",
+        ],
+      },
+      "Disclosure: N4Cluster sells one of these options, so weigh this accordingly. You can test the numbers on your own restaurant in the [savings calculator](/roi-calculator).",
+    ],
+  },
+  {
+    category: "Playbooks",
+    title: "How to audit your restaurant's ordering tools",
+    excerpt:
+      "A four-step check of the tools between a customer's order and your kitchen: where orders get lost, what it costs and what to connect first.",
+    href: "/resources/restaurant-ordering-stack",
+    metaTitle: "How to Audit Your Restaurant's Ordering Tools",
+    metaDescription: "A four-step audit of the tools between a customer's order and your kitchen: where orders get lost, what it costs and what to connect first.",
+    date: "2026-12-06",
+    readTime: "6 min read",
+    byline: true,
+    body: [
+      "To audit your ordering tools, list every system an order touches from the moment a customer places it to the moment it is paid, then mark each place where someone has to re-type, check or chase something. Those handoffs are where orders get lost and staff time goes. Most restaurants collect tools over the years, so the problems tend to sit at the seams, not inside any one tool.",
+      { h2: "Step 1: What tools does an order touch?" },
+      "Write down every one: the point-of-sale system, each delivery app, your own ordering site if you have one, the payment processor, and whatever you use to message customers. Note which ones share information automatically and which need someone to copy it across.",
+      { h2: "Step 2: What does the fragmentation cost you?" },
+      {
+        ul: [
+          "Staff time spent re-entering or reconciling orders.",
+          "Orders that are late, wrong or missed at a handoff.",
+          "Questions you cannot answer quickly, such as where an order is or what a customer ordered last time.",
+        ],
+      },
+      "These costs are easy to miss because each one is small. Count them for a typical week.",
+      { h2: "Step 3: Which connections matter most?" },
+      "You do not need to replace everything. For most restaurants the highest-value places to connect are bringing orders from every channel into one flow, handing deliveries to a courier without manual steps, and sending customers status updates without someone typing them. Fix the one that costs you the most first.",
+      { h2: "Step 4: How will you know it worked?" },
+      "Pick two or three numbers and track them monthly: orders that go wrong, time from order to handoff, and staff time spent on coordination. If they fall, the tools are working together better. If they do not, the change did not help.",
+      { h2: "Where does N4Cluster fit?" },
+      "Disclosure: N4Cluster is one way to do this. It brings ordering, delivery and payments into one flow alongside the tools you already use, so you keep what works. See [how it works](/how-it-works) and the [pricing page](/pricing). If your own site is the missing piece, start with [your options for taking orders without commission](/resources/take-online-orders-without-commission).",
+    ],
+  },
+  {
+    category: "Insights",
+    title: "AI for restaurant owners: suggestions that wait for your OK",
+    excerpt:
+      "The useful role for AI in a restaurant is suggestions, not decisions. What that looks like, and what to ask any vendor that offers it.",
+    href: "/resources/ai-for-operators",
+    metaTitle: "AI for Restaurant Owners: You Approve It",
+    metaDescription: "Useful AI in a restaurant suggests and drafts while you decide. What that looks like in practice and what to ask any vendor that offers it.",
+    date: "2026-12-06",
+    readTime: "4 min read",
+    byline: true,
+    body: [
+      "The useful role for AI in a restaurant is suggestions, not decisions. It can spot patterns in your orders and draft a message, but you know your regulars and your neighborhood better than any model does, so you should approve what goes out. In our view, AI that changes prices or sends messages on its own is a risk, not a feature.",
+      { h2: "What should AI do for a restaurant owner?" },
+      {
+        ul: [
+          "Show you patterns that are hard to see by hand, such as which regulars have stopped ordering.",
+          "Draft a message or an offer for you to review.",
+          "Leave pricing, promotions and operations exactly as you set them.",
+        ],
+      },
+      { h2: "What does that look like in practice?" },
+      "N4Cluster's win-back campaigns work this way. They look at order patterns to suggest which regulars to bring back, and they prepare the message as a draft. Nothing goes out without your OK. Pricing, promotions and operations never change on their own, and a copy of your customer data is available whenever you ask.",
+      "Texts go only to customers who have agreed to receive them. That is a rule for any restaurant, not just ours.",
+      { h2: "What should you ask any vendor that offers AI?" },
+      {
+        ul: [
+          "What can it change without asking me first?",
+          "Can I see exactly what it will send before it goes out?",
+          "Who owns the customer data it uses, and can I take a copy?",
+          "Can I turn it off?",
+        ],
+      },
+      "If you want to see how this fits with owning your customer relationships, read [why owning your ordering channel matters](/resources/own-your-ordering-channel). Disclosure: N4Cluster sells a product with this feature, so weigh this accordingly.",
     ],
   },
 ];
