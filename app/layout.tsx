@@ -23,6 +23,7 @@ const bricolage = Bricolage_Grotesque({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
+  alternates: { canonical: "./" },
   title: {
     default: `${siteConfig.name} | ${siteConfig.tagline}`,
     template: `%s | ${siteConfig.name}`,
@@ -71,7 +72,7 @@ const organizationSchema = {
   "@type": "Organization",
   name: "N4Cluster",
   url: siteConfig.url,
-  logo: `${siteConfig.url}/logo.png`,
+  logo: `${siteConfig.url}/brand/n4cluster-mark.svg`,
   description: siteConfig.description,
   sameAs: [siteConfig.social.twitter, siteConfig.social.linkedin],
 };
