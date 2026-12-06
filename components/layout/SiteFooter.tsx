@@ -20,7 +20,7 @@ export function SiteFooter() {
               <Logo variant="dark" size={38} />
             </Link>
             <p className="text-sm">
-              Commission-free online ordering for neighborhood restaurants. Made in Franklin, TN.
+              Commission-free online ordering for neighborhood restaurants.
             </p>
             <p className="text-sm">
               {legalName} · {street}
