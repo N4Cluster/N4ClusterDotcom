@@ -215,15 +215,14 @@ export default function MissionPage() {
               What it costs
             </h3>
             <p className="mt-3 text-base leading-relaxed text-ink">
-              After the {priceDisplay.trial}: one fixed price in N4Cluster
-              merchant fees. {feeQualifiers.commission}
+              No setup fee and no monthly fee, just one flat per-order fee in N4Cluster
+              merchant fees. {priceDisplay.cancel} {feeQualifiers.commission}
             </p>
             <p className="mt-3 text-sm leading-relaxed text-ink-2">
               Diners normally pay a small Neighborhood fee unless the restaurant
               chooses to absorb it.
             </p>
             <p className="mt-3 text-sm leading-relaxed text-ink-2">
-              The trial waives N4Cluster merchant platform and per-order fees.{" "}
               <Link href="/pricing" className="font-semibold text-green hover:underline">
                 See the full pricing details
               </Link>{" "}
@@ -238,7 +237,7 @@ export default function MissionPage() {
           </div>
           <p className="mt-6 text-sm leading-relaxed text-ink-3">
             Sending the form reaches our team — it does not open an account, start
-            a trial, or charge anything. We reply to agree a time, and you decide
+            a service, or charge anything. We reply to agree a time, and you decide
             what happens next.
           </p>
         </Container>

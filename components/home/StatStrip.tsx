@@ -1,11 +1,10 @@
 import { youKeep } from "./figures";
-import { TRIAL_DAYS } from "@/content/site/pricing";
 
 const stats = [
   { value: "$0", caption: "commission on any order, ever" },
   { value: "Fixed", caption: "one price, whatever the ticket size" },
   { value: youKeep, caption: "what you keep on a $40 order", green: true },
-  { value: `${TRIAL_DAYS} days`, caption: "free to start, then month-to-month" },
+  { value: "$0", caption: "monthly fee and setup fee" },
 ];
 
 export function StatStrip() {

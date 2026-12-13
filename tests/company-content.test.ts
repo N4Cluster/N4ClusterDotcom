@@ -116,7 +116,7 @@ describe("FAQ commercial accuracy", () => {
       "What if I want to cancel?",
     ]);
     const cancel = homeFaqItems[4].answer;
-    expect(cancel).toContain("30 days free, then month-to-month. Cancel with 30 days' written notice.");
+    expect(cancel).toContain("Month-to-month. Cancel with 30 days' written notice.");
     expect(cancel).not.toMatch(/cancel anytime|export anytime|exportable/i);
   });
 
@@ -133,9 +133,9 @@ describe("FAQ commercial accuracy", () => {
     expect(item?.answer.startsWith("Live in days.")).toBe(true);
   });
 
-  it("names what the trial waives instead of claiming everything is free", () => {
-    const item = find("try it free");
-    expect(item?.answer).toContain("waives N4Cluster's merchant platform fee");
+  it("says there is no monthly or setup fee without claiming everything is free", () => {
+    const item = find("setup fee or a monthly fee");
+    expect(item?.answer).toContain("no monthly fee");
     expect(item?.answer).toMatch(/card processing still applies/i);
   });
 
@@ -148,7 +148,7 @@ describe("FAQ commercial accuracy", () => {
     expect(values.find((v) => v.id === "growth")?.body).toContain("No commission, ever.");
     const item = find("really commission-free");
     expect(item?.answer).toMatch(/card processing/i);
-    expect(item?.answer).toContain("$38.04");
+    expect(item?.answer).toContain("$37.55");
     for (const i of faqItems) {
       expect(i.answer, i.question).not.toMatch(/zero N4Cluster sales commission/i);
     }
@@ -170,7 +170,7 @@ describe("fee claims across merchant acquisition copy", () => {
       "components/home/StatStrip.tsx", "components/home/ComparisonTable.tsx", "components/home/SavingsCalculator.tsx",
       "content/pages/faq.ts",
     ]) {
-      expect(read(page), page).not.toMatch(/\$99|\$0\.50|\$0\.99|priceDisplay\.(merchantFees|monthly|perOrder|dinerFee)/);
+      expect(read(page), page).not.toMatch(/\$99|\$0\.50|\$0\.99|priceDisplay\.(merchantFees|perOrder|dinerFee)/);
     }
   });
 
@@ -190,17 +190,16 @@ describe("fee claims across merchant acquisition copy", () => {
     }
   });
 
-  it("the mission page shows the trial scope and the separate charges", () => {
+  it("the mission page shows the fee scope and the separate charges", () => {
     const page = read("app/mission/page.tsx");
     expect(page).toContain("feeQualifiers.commission");
     expect(feeQualifiers.commission).toContain("No commission, ever.");
     expect(feeQualifiers.commission).toContain("Card processing and any delivery charges are separate");
-    expect(page).toContain("waives N4Cluster merchant platform and per-order fees");
     expect(page).not.toMatch(/zero N4Cluster sales commission/i);
   });
 
   it("quotes the fees from the single pricing source", () => {
-    expect(priceDisplay.merchantFees).toBe("$99/month + $0.50 per order");
+    expect(priceDisplay.merchantFees).toBe("$0.99 per order, no monthly fee");
     expect(read("app/mission/page.tsx")).toContain("priceDisplay");
   });
 });

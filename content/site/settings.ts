@@ -2,7 +2,7 @@ export const siteConfig = {
   name: "N4Cluster",
   tagline: "Commission-free online ordering for neighborhood restaurants",
   description:
-    "N4Cluster gives neighborhood restaurants their own online ordering site, delivery coordination and tools to bring regulars back. $99 a month plus $0.50 per order, no commission.",
+    "N4Cluster gives neighborhood restaurants their own online ordering site, delivery coordination and tools to bring regulars back. No monthly fee, $0.99 per order, no commission.",
   url: "https://www.n4cluster.com",
   ogImage: "https://www.n4cluster.com/opengraph-image",
 

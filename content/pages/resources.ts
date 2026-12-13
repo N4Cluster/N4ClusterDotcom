@@ -85,7 +85,7 @@ export const resources: Resource[] = [
       { h2: "What costs are not in the headline rate?" },
       "The commission is not the whole bill. Grubhub's published rate is a marketing commission with a separate delivery fee, so its total is higher than the headline number. DoorDash's pricing page says there is no payment processing fee on the commission, while its own direct-ordering tool says standard processing fees apply. Check the full fee schedule for your market before you compare totals.",
       { h2: "Direct ordering has costs too" },
-      "Fair comparisons show both sides. With N4Cluster, the restaurant pays $99 a month plus $0.50 per order, with no commission. The diner pays a $0.99 fee. Card processing is a separate cost and its rate varies, so check it before you sign with anyone. For reference, Uber Eats quotes 2.5% plus $0.29 per order for processing on its own Webshop product. At 400 orders a month the platform fee is $99 plus $200, or $299.",
+      "Fair comparisons show both sides. With N4Cluster, the restaurant pays $0.99 per order, with no monthly fee, no setup fee and no commission. The diner pays a $0.99 fee. Card processing is a separate cost and its rate varies, so check it before you sign with anyone. For reference, Uber Eats quotes 2.5% plus $0.29 per order for processing on its own Webshop product. At 400 orders a month the platform fee is 400 x $0.99, or $396.",
       { h2: "When the apps are still worth it" },
       "Apps are good at finding new customers. In our view they are worth keeping for discovery, while your regulars order direct. See also [DoorDash alternatives for independent restaurants](/resources/doordash-alternatives-for-independent-restaurants).",
       { h2: "Work out your own number" },
@@ -159,7 +159,7 @@ export const resources: Resource[] = [
         ],
       },
       { h2: "Where does N4Cluster fit?" },
-      "Disclosure: N4Cluster is one option, so weigh this section accordingly. It gives you your own ordering site, rewards and delivery coordination for $99 a month plus $0.50 per order, with no commission and a 30-day trial. See the [pricing page](/pricing) for what is and is not included, or how [commission-free online ordering](/) works on our homepage.",
+      "Disclosure: N4Cluster is one option, so weigh this section accordingly. It gives you your own ordering site, rewards and delivery coordination for $0.99 per order, with no monthly fee, no setup fee and no commission. See the [pricing page](/pricing) for what is and is not included, or how [commission-free online ordering](/) works on our homepage.",
     ],
   },
   {
@@ -228,7 +228,7 @@ export const resources: Resource[] = [
           caption: "An illustration, not a quote. Platform fee as published; processing calculated from the stated rate on $16,000.",
           head: ["Option", "Platform fee per month", "Card processing"],
           rows: [
-            ["N4Cluster", "$299 ($99 + 400 x $0.50)", "Separate; the rate varies"],
+            ["N4Cluster", "$396 (400 x $0.99, no monthly fee)", "Separate; the rate varies"],
             ["Owner.com Flexible", "$1,049 ($249 + 5% of $16,000)", "Not stated on the page"],
             ["Owner.com Flat Rate", "$499", "Not stated on the page"],
             ["ChowNow", "$229 to $449, depending on plan", "About $588 at 2.95% + $0.29"],
@@ -243,7 +243,7 @@ export const resources: Resource[] = [
         table: {
           head: ["Option", "How you pay", "Good for", "Watch out for"],
           rows: [
-            ["N4Cluster", "$99 a month plus $0.50 per order. No commission. The diner pays a $0.99 fee. 30-day trial. Card processing is separate.", "Restaurants with regulars who want their own branded site, rewards and coordinated delivery", "We are newer and in a pilot stage, so ask for references"],
+            ["N4Cluster", "$0.99 per order. No monthly fee, no setup fee, no commission. The diner pays a $0.99 fee. Card processing is separate.", "Restaurants with regulars who want their own branded site, rewards and coordinated delivery", "We are newer and in a pilot stage, so ask for references"],
             ["Ordering built into your POS", "Usually a subscription tied to the POS", "Restaurants already committed to one POS", "Tied to that vendor; compare the total cost"],
             ["Phone and walk-in", "Staff time", "Very low volume", "No order history; does not scale"],
           ],
@@ -252,7 +252,7 @@ export const resources: Resource[] = [
       { h2: "How to choose" },
       {
         ul: [
-          "Add up the real monthly cost at your own volume: platform fee, per-order fee and card processing.",
+          "Add up the real monthly cost at your own volume: monthly fee, per-order fee and card processing.",
           "Find out who owns the customer data and whether you can take it with you.",
           "Check contract length and how to cancel.",
           "Test the customer's side on your phone: speed and how fast a regular can reorder.",
@@ -284,10 +284,10 @@ export const resources: Resource[] = [
     category: "Insights",
     title: "Flat fee vs commission pricing for online ordering, explained",
     excerpt:
-      "Three ways online ordering is priced, how each behaves as you grow, a worked example with card processing, and the break-even point.",
+      "Three ways online ordering is priced, how each behaves as you grow, and a worked example with card processing.",
     href: "/resources/flat-fee-vs-commission-pricing",
     metaTitle: "Flat Fee vs Commission Online Ordering",
-    metaDescription: "Flat fee, commission or per-order pricing for online ordering? Worked example with card processing, the break-even point and questions to ask.",
+    metaDescription: "Flat fee, commission or per-order pricing for online ordering? Worked example with card processing and questions to ask.",
     date: "2026-12-06",
     readTime: "7 min read",
     byline: true,
@@ -305,7 +305,7 @@ export const resources: Resource[] = [
         },
       },
       { h2: "How do they compare at the same volume?" },
-      "This is an illustration, not a forecast. Take 400 orders a month at $40, or $16,000 in sales. For the direct option we use $99 a month plus $0.50 per order, and an assumed card-processing rate of 2.9% plus 30 cents, which is $1.46 on a $40 order.",
+      "This is an illustration, not a forecast. Take 400 orders a month at $40, or $16,000 in sales. For the direct option we use $0.99 per order with no monthly fee, and an assumed card-processing rate of 2.9% plus 30 cents, which is $1.46 on a $40 order.",
       {
         table: {
           caption: "400 orders a month at $40. Excludes taxes, tips, delivery and setup fees. Processing is an assumption, not a quoted rate.",
@@ -313,14 +313,14 @@ export const resources: Resource[] = [
           rows: [
             ["25% commission", "$4,000", "Not billed separately; DoorDash's pricing page says no payment processing fee on its commission", "$4,000"],
             ["15% commission", "$2,400", "Same as above", "$2,400"],
-            ["$99 a month plus $0.50 per order", "$299", "$584", "$883"],
+            ["$0.99 per order, no monthly fee", "$396", "$584", "$980"],
           ],
         },
       },
       "One caution before reading too much into that. A marketplace commission also covers the app's courier delivery and its reach to new customers. Direct ordering does not include either, and delivery charges are separate. The fair comparison is for orders you would have received anyway, such as your regulars.",
       { h2: "When does a flat fee beat a commission?" },
-      "Work out what each direct order saves and divide the monthly fee by it. On a $40 order a 25% commission is $10. The direct model costs $0.50 plus $1.46 of assumed processing, or $1.96. The saving is $8.04 an order, so the $99 monthly fee is covered after about 13 orders a month. At a 15% commission ($6.00) the saving is $4.04 and the break-even is about 25 orders.",
-      "Below that volume a commission can be cheaper. Above it, every extra order widens the gap, because the fixed fee does not grow with your sales.",
+      "Work out what each direct order saves. On a $40 order a 25% commission is $10. The direct model costs $0.99 plus $1.46 of assumed processing, or $2.45, so the saving is $7.55 an order. At a 15% commission ($6.00) the saving is $3.55.",
+      "With no monthly fee there is no break-even volume. A commission is only cheaper when it is below about $2.45 on a $40 order, or roughly 6%. Above that, every order that moves to your own channel saves money, because the fixed fee does not grow with your sales.",
       { h2: "What do real vendors charge?" },
       "Fees differ widely, and several vendors do not publish them. We list what each one's own pricing page states, with the date checked, in [DoorDash alternatives for independent restaurants](/resources/doordash-alternatives-for-independent-restaurants). For what the big three marketplaces publish, see [what delivery apps cost restaurants](/resources/what-delivery-apps-cost-restaurants).",
       { h2: "What should you ask before you sign?" },
@@ -333,7 +333,7 @@ export const resources: Resource[] = [
           "Are there setup, delivery or extra-module fees that are not on the pricing page?",
         ],
       },
-      "Our own pricing is $99 a month plus $0.50 per order with no commission, a $0.99 diner fee, and a 30-day trial. Details are on the [pricing page](/pricing), and you can try your own numbers in the [savings calculator](/roi-calculator).",
+      "Our own pricing is $0.99 per order with no monthly fee, no setup fee and no commission, plus a $0.99 diner fee. Details are on the [pricing page](/pricing), and you can try your own numbers in the [savings calculator](/roi-calculator).",
     ],
   },
   {

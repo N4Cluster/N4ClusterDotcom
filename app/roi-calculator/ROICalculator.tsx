@@ -211,7 +211,7 @@ export function ROICalculator() {
                 </div>
                 <dl className="mt-3 text-sm" style={{ color: "var(--color-green-deep)" }}>
                   {[
-                    ["Fixed fees (monthly + per order)", usd(results.monthlyFee + results.perOrderFees)],
+                    ["Per-order fees", usd(results.perOrderFees)],
                     [`Assumed card processing (${processingAssumption})`, usd(results.processingFees)],
                     ["Fees per order", results.feePerOrder === null ? "—" : usd(results.feePerOrder)],
                   ].map(([k, v]) => (
@@ -290,10 +290,6 @@ export function ROICalculator() {
                 <li>
                   It assumes the volume above actually arrives through your direct
                   channel. Moving orders off a marketplace is not automatic.
-                </li>
-                <li>
-                  Figures reflect the paid service after the {priceDisplay.trial};
-                  no trial discount is modelled.
                 </li>
               </ul>
             </div>

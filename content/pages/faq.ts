@@ -14,7 +14,7 @@ export const faqItems: FAQItem[] = [
   {
     question: "Is it really commission-free?",
     answer:
-      "Yes. No commission, ever. You pay one fixed price, the same on every order whatever the ticket size, plus standard card processing. On a $40 order, you keep $38.04. The exact figures are on our pricing page. Any delivery charges are separate.",
+      "Yes. No commission, ever. You pay one fixed price, the same on every order whatever the ticket size, plus standard card processing. On a $40 order, you keep $37.55. The exact figures are on our pricing page. Any delivery charges are separate.",
   },
   {
     question: "What does my customer pay?",
@@ -67,9 +67,9 @@ export const faqItems: FAQItem[] = [
       "Live in days. Not quarters. We build your menu and ordering site from the menu you use today, for your review, so nothing goes live without your sign-off. The exact timing depends on how your menu is structured and how quickly you can review it, so we scope the steps and timing with you before you commit.",
   },
   {
-    question: "Can I try it free?",
+    question: "Is there a setup fee or a monthly fee?",
     answer:
-      "Yes — 30 days. The trial waives N4Cluster's merchant platform fee and per-order fees, so you pay no N4Cluster merchant fees during that period. Card processing still applies to any card payment you take, and the Neighborhood fee is a separate charge — ask us how it is handled during your trial. We build a working demo storefront with your real menu and walk you through it before you decide anything.",
+      "No. There is no setup fee and no monthly fee, so a month with no orders costs you nothing. You pay a flat per-order fee, and card processing still applies to any card payment you take. The Neighborhood fee is paid by the diner at checkout. We build a working demo storefront with your real menu and walk you through it before you decide anything.",
   },
   {
     question: "I don't have a website. Is that a problem?",
@@ -78,7 +78,7 @@ export const faqItems: FAQItem[] = [
   },
   {
     question: "What if I want to cancel?",
-    answer: `30 days free, then month-to-month. Cancel with 30 days' written notice. Your customer data is yours — we'll send you a copy whenever you ask.`,
+    answer: `Month-to-month. Cancel with 30 days' written notice. Your customer data is yours — we'll send you a copy whenever you ask.`,
   },
   {
     question: "Am I locked in?",

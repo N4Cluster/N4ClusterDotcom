@@ -5,20 +5,20 @@ import { CTASection } from "@/components/sections/CTASection";
 import { Container } from "@/components/ui/Container";
 import { Check } from "lucide-react";
 import { siteConfig } from "@/content/site/settings";
-import { MONTHLY_FEE, PER_ORDER_FEE, priceDisplay, protections } from "@/content/site/pricing";
+import { PER_ORDER_FEE, priceDisplay, protections } from "@/content/site/pricing";
 import { RelatedGuides } from "@/components/sections/RelatedGuides";
 
 export const metadata: Metadata = {
-  title: "Pricing — $99/Month + $0.50 Per Order. No Commission. Ever.",
+  title: "Pricing — No Monthly Fee, $0.99 Per Order. No Commission. Ever.",
   description:
-    "N4Cluster charges the restaurant a flat $99/month platform fee plus $0.50 per order. No commission. No percentage of revenue. The math is simple by design.",
+    "N4Cluster has no setup fee and no monthly fee. The restaurant pays $0.99 per order and the diner pays a $0.99 Neighborhood fee. No commission. No percentage of revenue.",
 };
 
 const commissionComparison = [
   { platform: "High-commission marketplace", rate: "30%", on40: "$12.00", on80: "$24.00", on150: "$45.00", color: "var(--color-red)" },
   { platform: "Mid-commission marketplace", rate: "27%", on40: "$10.80", on80: "$21.60", on150: "$40.50", color: "var(--color-red)" },
   { platform: "Lower-commission marketplace", rate: "25%", on40: "$10.00", on80: "$20.00", on150: "$37.50", color: "var(--color-ink-3)" },
-  { platform: "N4Cluster", rate: "0%", on40: "$0.50", on80: "$0.50", on150: "$0.50", color: "var(--color-green)", bold: true },
+  { platform: "N4Cluster", rate: "0%", on40: "$0.99", on80: "$0.99", on150: "$0.99", color: "var(--color-green)", bold: true },
 ];
 
 const customerFeeDetails = [
@@ -31,8 +31,8 @@ const customerFeeDetails = [
 ];
 
 const priceLockDetails = [
-  { term: "1-year lock", body: "Merchant fee fixed at $0.50/order and $99/month platform fee for 12 months. No adjustments regardless of volume or platform changes." },
-  { term: "2-year lock", body: "Merchant fee fixed at $0.50/order and $99/month platform fee for 24 months. Provides longer-horizon cost certainty for planning and negotiations." },
+  { term: "1-year lock", body: "Merchant fee fixed at $0.99/order for 12 months. No adjustments regardless of volume or platform changes." },
+  { term: "2-year lock", body: "Merchant fee fixed at $0.99/order for 24 months. Provides longer-horizon cost certainty for planning and negotiations." },
   { term: "Annual review", body: "After the lock period, pricing adjustments are permitted annually — but only up to the CPI cap formula, with full advance notice." },
 ];
 
@@ -54,17 +54,10 @@ const productSchema = {
     "Commission-free online ordering, rewards, growth campaigns and delivery coordination for neighborhood restaurants.",
   offers: {
     "@type": "Offer",
-    price: "99.00",
+    price: "0",
     priceCurrency: "USD",
     availability: "https://schema.org/InStock",
-    description: `${priceDisplay.merchantFees}. No commission. ${priceDisplay.trial}.`,
-    priceSpecification: {
-      "@type": "UnitPriceSpecification",
-      price: "99.00",
-      priceCurrency: "USD",
-      billingDuration: 1,
-      unitCode: "MON",
-    },
+    description: `No setup fee and no monthly fee. ${priceDisplay.perOrder} for the restaurant. No commission.`,
     url: `${siteConfig.url}/pricing`,
   },
 };
@@ -76,8 +69,8 @@ export default function PricingPage() {
       <JsonLd data={productSchema} />
       <HeroCentered
         eyebrow="Pricing"
-        heading="$99/month + $0.50 per order. No commission. Ever."
-        subheading={`We only make money when your direct ordering actually works — never by skimming your ticket. No revenue share, no fine print, no math you have to double-check at 11pm. Try it free for 30 days. ${priceDisplay.cancel} Card processing still applies.`}
+        heading="No monthly fee. $0.99 per order. No commission. Ever."
+        subheading={`We only make money when your direct ordering actually works — never by skimming your ticket. No revenue share, no fine print, no math you have to double-check at 11pm. No setup fee, no monthly fee. ${priceDisplay.cancel} Card processing still applies.`}
         primaryCta={{ label: "Get a free demo", href: "/contact" }}
         secondaryCta={{ label: "See how it works", href: "/how-it-works" }}
       />
@@ -91,25 +84,25 @@ export default function PricingPage() {
                 Merchant fee
               </span>
               <h2 className="text-3xl sm:text-4xl font-bold mb-5 leading-tight" style={{ color: "var(--color-ink)" }}>
-                Two flat fees.<br />No commission. Ever.
+                One flat fee.<br />No commission. Ever.
               </h2>
               <p className="text-base leading-relaxed mb-6" style={{ color: "var(--color-ink-3)" }}>
-                You pay a flat <strong style={{ color: "var(--color-ink)" }}>$99 per month</strong> platform fee plus <strong style={{ color: "var(--color-ink)" }}>$0.50 per order</strong> processed through N4Cluster — your branded ordering site or any integrated channel. Neither fee scales with your revenue. Neither fluctuates with ticket size.
+                You pay no monthly fee and no setup fee. You pay a flat <strong style={{ color: "var(--color-ink)" }}>$0.99 per order</strong> processed through N4Cluster — your branded ordering site or any integrated channel. It does not scale with your revenue or fluctuate with ticket size.
               </p>
               <p className="text-base leading-relaxed mb-8" style={{ color: "var(--color-ink-3)" }}>
-                No setup charge. No percentage skimmed from every ticket. What you take from the customer is what you keep — minus fifty cents per order, plus one flat $99 platform fee each month.
+                No percentage skimmed from every ticket. What you take from the customer is what you keep — minus ninety-nine cents per order and card processing. A month with no orders costs you nothing.
               </p>
               <div className="flex items-center gap-4 flex-wrap">
                 <div className="rounded-2xl px-8 py-6 text-center" style={{ background: "var(--color-green-tint)", border: "1.5px solid var(--color-line)" }}>
-                  <div className="text-4xl font-bold mb-1" style={{ color: "var(--color-ink)" }}>$99<span className="text-lg">/mo</span></div>
-                  <div className="text-xs font-semibold" style={{ color: "var(--color-green)" }}>Platform fee — merchant</div>
+                  <div className="text-4xl font-bold mb-1" style={{ color: "var(--color-ink)" }}>$0<span className="text-lg">/mo</span></div>
+                  <div className="text-xs font-semibold" style={{ color: "var(--color-green)" }}>Monthly and setup fee</div>
                 </div>
                 <div className="rounded-2xl px-8 py-6 text-center" style={{ background: "var(--color-green-tint)", border: "1.5px solid var(--color-line)" }}>
-                  <div className="text-4xl font-bold mb-1" style={{ color: "var(--color-ink)" }}>$0.50</div>
+                  <div className="text-4xl font-bold mb-1" style={{ color: "var(--color-ink)" }}>$0.99</div>
                   <div className="text-xs font-semibold" style={{ color: "var(--color-green)" }}>Per order — merchant fee</div>
                 </div>
                 <div className="text-sm leading-relaxed" style={{ color: "var(--color-muted)" }}>
-                  The entire platform — your own ordering site, rewards, growth tools and delivery coordination — is included at this price. Card processing (2.9% + 30¢) is separate.
+                  The entire platform — your own ordering site, rewards, growth tools and delivery coordination — is included. Card processing (2.9% + 30¢) is separate.
                 </div>
               </div>
             </div>
@@ -119,7 +112,7 @@ export default function PricingPage() {
               <div className="rounded-2xl overflow-hidden" style={{ border: "1px solid var(--color-line)" }}>
                 <div className="px-5 py-4" style={{ background: "var(--color-cream-2)", borderBottom: "1px solid var(--color-line)" }}>
                   <div className="text-sm font-bold" style={{ color: "var(--color-ink)" }}>Platform fee taken on a $40 / $80 / $150 order</div>
-                  <div className="text-xs mt-0.5" style={{ color: "var(--color-muted)" }}>Per-order platform fees only — card processing excluded on both sides, as is N4Cluster&apos;s flat $99/month platform fee. Commission rates are typical published rates and vary by provider.</div>
+                  <div className="text-xs mt-0.5" style={{ color: "var(--color-muted)" }}>Per-order platform fees only — card processing excluded on both sides. Commission rates are typical published rates and vary by provider.</div>
                 </div>
                 <div className="overflow-x-auto">
                   <table className="w-full text-sm">
@@ -242,8 +235,8 @@ export default function PricingPage() {
                 <div className="rounded-xl p-4" style={{ background: "rgba(244,179,62,0.1)", border: "1px solid rgba(244,179,62,0.3)" }}>
                   <div className="text-xs font-semibold mb-1" style={{ color: "var(--color-gold)" }}>What the restaurant keeps</div>
                   <div className="flex items-baseline gap-2">
-                    <span className="text-2xl font-bold text-white">$38.04</span>
-                    <span className="text-xs" style={{ color: "rgba(255,255,255,0.75)" }}>($40.00 minus $0.50 merchant fee and $1.46 card processing; $99/mo platform fee billed separately)</span>
+                    <span className="text-2xl font-bold text-white">$37.55</span>
+                    <span className="text-xs" style={{ color: "rgba(255,255,255,0.75)" }}>($40.00 minus $0.99 merchant fee and $1.46 card processing; no monthly fee)</span>
                   </div>
                 </div>
               </div>
@@ -263,7 +256,7 @@ export default function PricingPage() {
               The entire platform. No tiers. No upgrades.
             </h2>
             <p className="text-base" style={{ color: "var(--color-ink-3)" }}>
-              $99/month plus $0.50 per order is not a stripped-down entry price with upsells behind it. It covers the full platform — everything N4Cluster runs.
+              No monthly fee and $0.99 per order is not a stripped-down entry price with upsells behind it. It covers the full platform — everything N4Cluster runs.
             </p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-4xl mx-auto">
@@ -324,7 +317,7 @@ export default function PricingPage() {
                 Lock your rate. Sleep better for 1 or 2 years.
               </h2>
               <p className="text-base leading-relaxed mb-5" style={{ color: "var(--color-ink-3)" }}>
-                Pricing gets reviewed once a year by default. Want more certainty for your own planning? Lock the merchant fee — $0.50/order and the $99/month platform fee — for 1 or 2 years. You won&apos;t get a discount for locking in; the price is already as flat as it gets. This just buys you predictability — a lock fixes the rate, not you. A lock fixes the rate; it doesn&apos;t change how you cancel.
+                Pricing gets reviewed once a year by default. Want more certainty for your own planning? Lock the merchant fee — $0.99/order — for 1 or 2 years. You won&apos;t get a discount for locking in; the price is already as flat as it gets. This just buys you predictability — a lock fixes the rate, not you. A lock fixes the rate; it doesn&apos;t change how you cancel.
               </p>
               <div className="space-y-3 mb-8">
                 {priceLockDetails.map((item) => (
@@ -378,16 +371,12 @@ export default function PricingPage() {
           <div className="space-y-4">
             {[
               {
-                q: "Can I try it free?",
-                a: "Yes — 30 days free. No N4Cluster fee while you try it: no $99/month and no per-order fee during your trial. Card processing still applies to any card payment you take. We build a working demo storefront with your real menu and walk you through it before you decide anything.",
-              },
-              {
-                q: "Is there a setup fee?",
-                a: "None. You pay a flat $99/month platform fee plus $0.50 per order — that's it. The $99/month doesn't change with your volume. Have a slow month? Your order volume drops, so your per-order cost drops with it — but the platform fee stays put.",
+                q: "Is there a setup fee or a monthly fee?",
+                a: "Neither. You pay $0.99 per order and nothing else to N4Cluster. A slow month costs you less, and a month with no orders costs you nothing. Card processing still applies to any card payment you take. We build a working demo storefront with your real menu and walk you through it before you decide anything.",
               },
               {
                 q: "Does the fee change if my order volume increases?",
-                a: "No. $0.50 per order and $99/month stay flat no matter how busy you get. No volume tiers, no threshold penalties, no rate creep as you grow. Sell more, and your total cost goes up because you're doing more orders — never because the rate did.",
+                a: "No. $0.99 per order stays flat no matter how busy you get. No volume tiers, no threshold penalties, no rate creep as you grow. Sell more, and your total cost goes up because you're doing more orders — never because the rate did.",
               },
               {
                 q: "What if I want to offer delivery — does that cost extra?",
@@ -403,7 +392,7 @@ export default function PricingPage() {
               },
               {
                 q: "What counts as a material change that triggers the 180-day notice and exit right?",
-                a: "Anything that touches the core structure: moving to commission, switching the fee basis from flat/per-order to revenue-based, raising the $99/month platform fee outside the CPI formula, or changing who the Neighborhood fee is attributed to. Adjustments inside the CPI formula with 90-day notice don't count — those are business as usual.",
+                a: "Anything that touches the core structure: moving to commission, switching the fee basis from flat/per-order to revenue-based, adding a monthly fee or raising the per-order fee outside the CPI formula, or changing who the Neighborhood fee is attributed to. Adjustments inside the CPI formula with 90-day notice don't count — those are business as usual.",
               },
             ].map((faq) => (
               <div key={faq.q} className="rounded-2xl p-6" style={{ background: "var(--color-cream-2)", border: "1px solid var(--color-line)" }}>
@@ -420,8 +409,8 @@ export default function PricingPage() {
         <Container>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
             {[
-              { value: "$99/mo", label: "Flat platform fee — merchant" },
-              { value: "$0.50", label: "Per order — merchant fee" },
+              { value: "$0", label: "Monthly and setup fee" },
+              { value: "$0.99", label: "Per order — merchant fee" },
               { value: "$0.99", label: "Neighborhood fee — paid by the diner" },
               { value: "0%", label: "Commission on revenue. Ever." },
             ].map((stat) => (
@@ -438,7 +427,7 @@ export default function PricingPage() {
         <Container size="lg">
           <h2 className="font-display text-2xl font-bold text-ink mb-2">What it comes to at your volume</h2>
           <p className="text-sm text-ink-3 mb-5 max-w-2xl">
-            The {priceDisplay.monthly} platform fee is spread across your orders, so the cost per order falls as you grow. Card processing is separate and not included.
+            With no monthly fee, the cost per order is the same at any volume. Card processing is separate and not included.
           </p>
           <div className="overflow-x-auto rounded-2xl border border-line bg-white">
             <table className="w-full text-left text-sm">
@@ -451,7 +440,7 @@ export default function PricingPage() {
               </thead>
               <tbody className="text-ink-2">
                 {[100, 400, 1000].map((n) => {
-                  const total = MONTHLY_FEE + PER_ORDER_FEE * n;
+                  const total = PER_ORDER_FEE * n;
                   return (
                     <tr key={n} className="border-t border-line">
                       <td className="px-4 py-3">{n.toLocaleString("en-US")}</td>

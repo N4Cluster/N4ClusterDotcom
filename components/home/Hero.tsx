@@ -38,7 +38,7 @@ export function Hero() {
           </button>
         </form>
         <p className="text-sm leading-[1.4] text-ink-2">
-          <strong className="text-ink">30 days free.</strong> Month-to-month. Keep your delivery apps for discovery.
+          <strong className="text-ink">No monthly fee.</strong> Month-to-month. Keep your delivery apps for discovery.
         </p>
       </div>
 

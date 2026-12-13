@@ -1,10 +1,9 @@
 import Link from "next/link";
-import { TRIAL_DAYS } from "@/content/site/pricing";
 
 const cols = ["Marketplace apps", "Flat-fee ordering SaaS", "N4Cluster"] as const;
 const rows: { label: string; cells: [string, string, string] }[] = [
   { label: "Cost on a $40 order", cells: ["$6.00–$12.00 (15–30% on delivery plans)", "Card processing, plus the monthly bill", "Card processing plus our fixed per-order fee"] },
-  { label: "Monthly fee", cells: ["Varies", "Varies by provider", `Fixed, first ${TRIAL_DAYS} days free`] },
+  { label: "Monthly fee", cells: ["Varies", "Varies by provider", "None. No setup fee either"] },
   { label: "Who owns the customer", cells: ["The app", "You", "You — copy on request"] },
   { label: "Whose brand guests see", cells: ["Theirs", "Yours", "Yours"] },
   { label: "Delivery", cells: ["Inside the commission", "Varies by provider", "We dispatch and track it"] },

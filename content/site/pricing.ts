@@ -2,26 +2,21 @@
  * Single source for the commercial facts the marketing site displays.
  *
  * These numbers were previously hardcoded in ten files, which is how the site
- * ended up with a "$99/month + $0.50 per order" claim next to an "Everything"
- * answer that omitted card processing. Anything quoting a fee should import from
- * here so a change lands everywhere at once.
+ * ended up with a fee claim next to an answer that omitted card processing.
+ * Anything quoting a fee should import from here so a change lands everywhere
+ * at once. Model: no monthly fee, no setup fee, no commission; the merchant pays
+ * a flat per-order fee, the diner pays the same fee at checkout.
  *
  * Processing is an ILLUSTRATIVE assumption, not a quoted processor rate, and is
  * only ever used to build example arithmetic. It must always be presented as an
  * assumption with its basis stated.
  */
 
-/** N4Cluster merchant platform fee, charged monthly after the trial. */
-export const MONTHLY_FEE = 99;
-
-/** N4Cluster merchant fee per order. */
-export const PER_ORDER_FEE = 0.5;
+/** N4Cluster merchant fee per order. There is no monthly or setup fee. */
+export const PER_ORDER_FEE = 0.99;
 
 /** Default fee a diner sees at checkout, unless the restaurant absorbs it. */
 export const DINER_FEE = 0.99;
-
-/** Free-trial length in days. Waives N4Cluster merchant platform and per-order fees. */
-export const TRIAL_DAYS = 30;
 
 /**
  * Illustrative card-processing assumption used in worked examples.
@@ -32,12 +27,10 @@ export const PROCESSING_FLAT = 0.3;
 
 /** Short display strings, so wording stays identical wherever fees are quoted. */
 export const priceDisplay = {
-  monthly: "$99/month",
-  perOrder: "$0.50 per order",
+  perOrder: "$0.99 per order",
   /** The headline merchant fee, used as one phrase. */
-  merchantFees: "$99/month + $0.50 per order",
+  merchantFees: "$0.99 per order, no monthly fee",
   dinerFee: "$0.99",
-  trial: "30-day trial",
   cancel: "Month-to-month. Cancel with 30 days' written notice.",
 } as const;
 
@@ -50,10 +43,8 @@ export const feeQualifiers = {
     "No commission, ever. Card processing and any delivery charges are separate.",
   separateCharges:
     "Card processing and any delivery charges are separate. Diners normally pay a $0.99 Neighborhood fee unless the restaurant chooses to absorb it.",
-  trialScope:
-    "The trial waives N4Cluster merchant platform and per-order fees. See the full pricing details for other charges and terms.",
-  monthlyApplies:
-    "The $99 monthly fee applies after the trial, including in a month with few or no orders.",
+  noMonthly:
+    "No setup fee and no monthly fee. You pay nothing in a month with no orders.",
   rateStability:
     "The published per-order rate does not increase merely because an order value or your order volume goes up.",
 } as const;
@@ -66,7 +57,7 @@ export const protections = [
   },
   {
     title: "No hidden fees.",
-    body: "One monthly fee, quoted up front. Everything is included: ordering, rewards, growth tools and delivery coordination. There are no add-on modules, upgrade tiers, minimums or surprise line items.",
+    body: "No setup fee and no monthly fee. The per-order fee is quoted up front, and ordering, rewards, growth tools and delivery coordination are included. There are no add-on modules, upgrade tiers, minimums or surprise line items.",
   },
   {
     title: "No price-matching rules.",

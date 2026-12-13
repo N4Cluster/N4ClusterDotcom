@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { calculateRoi } from "@/lib/roi";
 import {
-  MONTHLY_FEE,
   PER_ORDER_FEE,
   PROCESSING_FLAT,
   PROCESSING_RATE,
@@ -15,58 +14,57 @@ describe("configured rates", () => {
     // The expected values below are only meaningful at these rates.
     expect(PROCESSING_RATE).toBe(0.029);
     expect(PROCESSING_FLAT).toBe(0.3);
-    expect(MONTHLY_FEE).toBe(99);
-    expect(PER_ORDER_FEE).toBe(0.5);
+    expect(PER_ORDER_FEE).toBe(0.99);
   });
 });
 
 describe("calculateRoi — specified regression cases", () => {
   it("260 orders, $40 ticket, 30% commission", () => {
     const r = calculateRoi({ orders: 260, avgTicket: 40, commissionPct: 30 });
-    expect(money(r.n4MonthlyFees)).toBe(608.6);
-    expect(money(r.monthlyFeeDifference)).toBe(2511.4);
-    expect(money(r.annualFeeDifference)).toBe(30136.8);
+    expect(money(r.n4MonthlyFees)).toBe(637);
+    expect(money(r.monthlyFeeDifference)).toBe(2483);
+    // Matches the printed flyer: $29,796 a year.
+    expect(money(r.annualFeeDifference)).toBe(29796);
     expect(r.isLower).toBe(true);
   });
 
   it("300 orders, $28 ticket, 25% commission", () => {
     const r = calculateRoi({ orders: 300, avgTicket: 28, commissionPct: 25 });
-    expect(money(r.n4MonthlyFees)).toBe(582.6);
-    expect(money(r.monthlyFeeDifference)).toBe(1517.4);
-    expect(money(r.annualFeeDifference)).toBe(18208.8);
+    expect(money(r.n4MonthlyFees)).toBe(630.6);
+    expect(money(r.monthlyFeeDifference)).toBe(1469.4);
+    expect(money(r.annualFeeDifference)).toBe(17632.8);
     expect(r.isLower).toBe(true);
   });
 
-  it("0 orders — the subscription still applies", () => {
+  it("0 orders — no monthly fee, so nothing is owed", () => {
     const r = calculateRoi({ orders: 0, avgTicket: 40, commissionPct: 30 });
-    expect(money(r.n4MonthlyFees)).toBe(99);
-    expect(money(r.monthlyFeeDifference)).toBe(-99);
-    expect(money(r.annualFeeDifference)).toBe(-1188);
+    expect(money(r.n4MonthlyFees)).toBe(0);
+    expect(money(r.monthlyFeeDifference)).toBe(0);
+    expect(money(r.annualFeeDifference)).toBe(0);
     expect(r.isLower).toBe(false);
   });
 
   it("10 orders, $10 ticket, 10% commission — N4Cluster costs more", () => {
     const r = calculateRoi({ orders: 10, avgTicket: 10, commissionPct: 10 });
-    expect(money(r.n4MonthlyFees)).toBe(109.9);
-    expect(money(r.monthlyFeeDifference)).toBe(-99.9);
-    expect(money(r.annualFeeDifference)).toBe(-1198.8);
+    expect(money(r.n4MonthlyFees)).toBe(15.8);
+    expect(money(r.monthlyFeeDifference)).toBe(-5.8);
+    expect(money(r.annualFeeDifference)).toBe(-69.6);
     expect(r.isLower).toBe(false);
   });
 });
 
 describe("calculateRoi — honest result states", () => {
-  it("does not double-count the subscription or processing", () => {
+  it("does not double-count the per-order fee or processing", () => {
     const q = 260;
     const a = 40;
     const r = calculateRoi({ orders: q, avgTicket: a, commissionPct: 30 });
-    // Exactly one subscription, one per-order fee, one processing charge.
+    // Exactly one per-order fee and one processing charge.
     expect(money(r.n4MonthlyFees)).toBe(
       money(
-        MONTHLY_FEE + q * (PER_ORDER_FEE + a * PROCESSING_RATE + PROCESSING_FLAT)
+        q * (PER_ORDER_FEE + a * PROCESSING_RATE + PROCESSING_FLAT)
       )
     );
-    expect(money(r.monthlyFee)).toBe(99);
-    expect(money(r.perOrderFees)).toBe(130);
+    expect(money(r.perOrderFees)).toBe(257.4);
     expect(money(r.processingFees)).toBe(379.6);
   });
 
@@ -100,21 +98,18 @@ describe("calculateRoi — honest result states", () => {
     // $28 × 2.9% = $0.812 — the third decimal must survive into the total.
     const r = calculateRoi({ orders: 1, avgTicket: 28, commissionPct: 25 });
     expect(r.processingFees).toBeCloseTo(1.112, 10);
-    expect(r.n4MonthlyFees).toBeCloseTo(100.612, 10);
+    expect(r.n4MonthlyFees).toBeCloseTo(2.102, 10);
   });
 
   it("treats negative inputs as zero rather than producing nonsense", () => {
     const r = calculateRoi({ orders: -5, avgTicket: -10, commissionPct: -30 });
-    expect(money(r.n4MonthlyFees)).toBe(99);
+    expect(money(r.n4MonthlyFees)).toBe(0);
     expect(r.comparisonMonthlyFees).toBe(0);
   });
 
   it("scales linearly in order volume", () => {
     const a = calculateRoi({ orders: 100, avgTicket: 30, commissionPct: 25 });
     const b = calculateRoi({ orders: 200, avgTicket: 30, commissionPct: 25 });
-    // Only the per-order components double; the subscription does not.
-    expect(money(b.n4MonthlyFees - a.n4MonthlyFees)).toBe(
-      money(a.n4MonthlyFees - MONTHLY_FEE)
-    );
+    expect(money(b.n4MonthlyFees)).toBe(money(a.n4MonthlyFees * 2));
   });
 });
