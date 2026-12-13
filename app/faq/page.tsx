@@ -8,7 +8,7 @@ import { faqItems } from "@/content/pages/faq";
 
 export const metadata: Metadata = {
   title: "FAQ",
-  description: "Frequently asked questions about N4Cluster: fees, trial, delivery, your data and how setup works.",
+  description: "Frequently asked questions about N4Cluster: fees, delivery, your data and how setup works.",
 };
 
 export default function FAQPage() {

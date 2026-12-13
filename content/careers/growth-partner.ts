@@ -1,4 +1,4 @@
-import { MONTHLY_FEE, PER_ORDER_FEE, DINER_FEE } from "@/content/site/pricing";
+import { PER_ORDER_FEE, DINER_FEE } from "@/content/site/pricing";
 
 /** Share of each restaurant's fees paid to the Growth Partner. */
 export const PARTNER_SHARE = 0.75;
@@ -21,9 +21,7 @@ export function formatUsd(value: number): string {
 
 /** Partner pay figures, derived from the pricing constants and rounded down. */
 export const partnerPay = {
-  serviceFeeAtStandard: formatUsd(Math.floor(PARTNER_SHARE * MONTHLY_FEE)),
   perOrder: formatUsd(floorToCents(PARTNER_SHARE * (PER_ORDER_FEE + DINER_FEE))),
-  freeMonthPerOrder: formatUsd(floorToCents(PARTNER_SHARE * DINER_FEE)),
 } as const;
 
 /** Growth Partner role copy for the careers page. */
@@ -35,9 +33,8 @@ export const growthPartner = {
   shareFigure: "75%",
   shareCaption: "of the fees each restaurant you sign generates for N4Cluster, for its first 6 months.",
   pay: [
-    `Each month: 75% of the monthly service fee the restaurant actually pays, from its second month. That's ${partnerPay.serviceFeeAtStandard} a month at our standard $99.`,
-    `Every order: +${partnerPay.perOrder}, 75% of the $0.50 order fee and the $0.99 Neighborhood fee.`,
-    `Free first month: +${partnerPay.freeMonthPerOrder} per order, 75% of the $0.99 Neighborhood fee. Restaurants pay no monthly or order fee while they try N4Cluster.`,
+    `Every order: +${partnerPay.perOrder}, 75% of the $0.99 order fee and the $0.99 Neighborhood fee, for the restaurant's first 6 months.`,
+    "There is no monthly fee, so your pay follows the restaurant's orders.",
   ],
   points: [
     "Sign independent restaurants in your own city",
@@ -47,5 +44,5 @@ export const growthPartner = {
   arrangement:
     "Commission only, no base pay. You'll sign an independent contractor agreement that sets out the commission terms.",
   footnote:
-    "Based on current pricing, subject to change. Some restaurants pay a reduced monthly fee, or one that steps up month by month to $99; your share is 75% of what they actually pay.",
+    "Based on current pricing, subject to change. Your share is 75% of the fees the restaurant actually pays.",
 } as const;

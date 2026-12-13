@@ -19,7 +19,7 @@ describe("homeSavings", () => {
   });
 
   it("clamps saving at 0 when N4Cluster costs more", () => {
-    const r = homeSavings(10, 15, 20);
+    const r = homeSavings(10, 5, 20);
     expect(r.n4).toBeGreaterThan(r.marketplace);
     expect(r.monthlySaving).toBe(0);
     expect(r.n4BarPct).toBe(100);

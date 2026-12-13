@@ -9,17 +9,15 @@ describe("Growth Partner pay figures", () => {
   it("are 75% for 6 months, rounded down", () => {
     expect(PARTNER_SHARE).toBe(0.75);
     expect(PARTNER_MONTHS).toBe(6);
-    expect(floorToCents(0.75 * 1.49)).toBe(1.11);
-    expect(floorToCents(0.75 * 0.99)).toBe(0.74);
-    expect(partnerPay).toEqual({ serviceFeeAtStandard: "$74", perOrder: "$1.11", freeMonthPerOrder: "$0.74" });
+    expect(floorToCents(0.75 * 1.98)).toBe(1.48);
+    expect(partnerPay).toEqual({ perOrder: "$1.48" });
     expect(formatUsd(74)).toBe("$74");
   });
   it("never shows the rounded-up per-order figure", () => {
-    expect(allCopy).not.toContain("$1.12");
+    expect(allCopy).not.toContain("$1.49");
   });
-  it("states the monthly share as a percentage of what the restaurant pays", () => {
-    expect(growthPartner.pay[0]).toContain("75% of the monthly service fee the restaurant actually pays");
-    expect(growthPartner.footnote).toContain("reduced monthly fee");
+  it("states the share as a percentage of what the restaurant pays", () => {
+    expect(growthPartner.footnote).toContain("75% of the fees the restaurant actually pays");
   });
   it("uses contractor language only, and names no launch city", () => {
     expect(allCopy).not.toMatch(BANNED);
