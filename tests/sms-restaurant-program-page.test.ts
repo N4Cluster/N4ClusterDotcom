@@ -93,7 +93,7 @@ describe("/sms/restaurant-programs/<slug> (a restaurant's own Marketing campaign
       const png = readFileSync(`public${s.src}`);
       expect(png.subarray(1, 4).toString()).toBe("PNG");
       expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([s.width, s.height]);
-      expect(s.caption).toContain("test environment");
+      expect(s.caption).toContain("live online ordering site");
       for (const word of restaurantPageForbidden) {
         expect(s.caption.toLowerCase()).not.toContain(word.toLowerCase());
       }
