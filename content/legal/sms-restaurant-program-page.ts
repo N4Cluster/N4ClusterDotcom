@@ -26,11 +26,11 @@ export type RestaurantProgramPage = {
 
 const BUSINESS_NAME_TOKEN = "{restaurant}";
 
-/** Checkbox label, verbatim from the bff's SMS_TENANT_V2_LABEL (consent sms-tenant-v2-2026-12). */
+/** Checkbox label, verbatim from the bff's SMS_TENANT_V2_LABEL (unchanged in consent sms-tenant-v3-2026-12). */
 const TENANT_V2_LABEL = `Text me offers from ${BUSINESS_NAME_TOKEN}, including reminders about unfinished orders.`;
 
-/** Disclosure beneath the checkbox, verbatim from the bff's SMS_TENANT_V2_DISCLOSURE plus its link parts. */
-const TENANT_V2_DISCLOSURE_BODY = `By checking this box, you agree to receive recurring automated marketing text messages from ${BUSINESS_NAME_TOKEN} (sent by N4Cluster on its behalf) at the number provided, including reminders about orders you didn't finish (only if you reply Y to confirm). Up to 10 msgs/month. Msg & data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of purchase. Mobile information will not be shared with third parties or affiliates for marketing or promotional purposes. See `;
+/** Disclosure beneath the checkbox, verbatim from the bff's sms-tenant-v3-2026-12 disclosure (v2 without the reply-Y clause) plus its link parts. */
+const TENANT_V2_DISCLOSURE_BODY = `By checking this box, you agree to receive recurring automated marketing text messages from ${BUSINESS_NAME_TOKEN} (sent by N4Cluster on its behalf) at the number provided, including reminders about orders you didn't finish. Up to 10 msgs/month. Msg & data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of purchase. Mobile information will not be shared with third parties or affiliates for marketing or promotional purposes. See `;
 
 export type DisclosurePart = { type: "text"; text: string } | { type: "link"; text: string; href: string };
 
