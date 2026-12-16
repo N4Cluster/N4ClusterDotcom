@@ -69,10 +69,10 @@ export const restaurantProgramPages: readonly RestaurantProgramPage[] = [
     screenshots: [
       {
         src: "/sms/restaurant-programs/pasta-and-pita-grill-checkout.png",
-        width: 1019,
-        height: 670,
+        width: 1288,
+        height: 924,
         caption:
-          "Checkout on Pasta and Pita Grill's online ordering site, captured on N4Cluster's test environment before launch: the restaurant's marketing checkbox, unchecked, below the separate order-text checkbox",
+          "Checkout on Pasta and Pita Grill's live online ordering site (pastaandpitagrill.com/en/checkout), captured December 16, 2026: the restaurant's marketing checkbox, unchecked, below the separate order-text checkbox",
       },
     ],
   },
