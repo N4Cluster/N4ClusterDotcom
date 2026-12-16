@@ -31,13 +31,13 @@ describe("/sms/restaurant-programs/<slug> (a restaurant's own Marketing campaign
     }
   });
 
-  // Verbatim from the bff's sms-tenant-v2-2026-12 wording and the 10DLC registration packet's messageFlow.
+  // Verbatim from the bff's sms-tenant-v3-2026-12 wording (live checkout) and the 10DLC resubmission messageFlow.
   it("shows the checkbox wording the storefront shows and the campaign registers", () => {
     expect(restaurantCheckboxLabel("Pasta and Pita Grill")).toBe(
       "Text me offers from Pasta and Pita Grill, including reminders about unfinished orders.",
     );
     expect(restaurantDisclosure("Pasta and Pita Grill")).toBe(
-      `By checking this box, you agree to receive recurring automated marketing text messages from Pasta and Pita Grill (sent by N4Cluster on its behalf) at the number provided, including reminders about orders you didn't finish (only if you reply Y to confirm). Up to 10 msgs/month. Msg & data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of purchase. ${NO_SHARING} See SMS Terms and Privacy Policy.`,
+      `By checking this box, you agree to receive recurring automated marketing text messages from Pasta and Pita Grill (sent by N4Cluster on its behalf) at the number provided, including reminders about orders you didn't finish. Up to 10 msgs/month. Msg & data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of purchase. ${NO_SHARING} See SMS Terms and Privacy Policy.`,
     );
   });
 
