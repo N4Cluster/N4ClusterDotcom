@@ -9,15 +9,7 @@ import {
   smsTermsHeading,
   smsTermsIntro,
 } from "@/content/legal/sms";
-import {
-  formatRestaurantSmsProgram,
-  restaurantSmsAnchor,
-  restaurantSmsHeading,
-  restaurantSmsIntro,
-  restaurantSmsItems,
-  restaurantSmsProgramListIntro,
-  restaurantSmsPrograms,
-} from "@/content/legal/sms-restaurant-programs";
+import { restaurantSmsAnchor, restaurantSmsHeading, restaurantSmsIntro } from "@/content/legal/sms-restaurant-programs";
 
 export const metadata: Metadata = {
   title: "Terms of Service",
@@ -96,19 +88,6 @@ export default function TermsPage() {
             {restaurantSmsHeading}
           </h2>
           <p>{restaurantSmsIntro}</p>
-          <p>{restaurantSmsProgramListIntro}</p>
-          <ul>
-            {restaurantSmsPrograms.map((program) => (
-              <li key={program.name}>{formatRestaurantSmsProgram(program)}</li>
-            ))}
-          </ul>
-          <ul>
-            {restaurantSmsItems.map((item) => (
-              <li key={item}>
-                <LinkedText text={item} />
-              </li>
-            ))}
-          </ul>
 
           <h2>Changes to These Terms</h2>
           <p>

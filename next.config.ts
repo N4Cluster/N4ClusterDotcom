@@ -55,6 +55,12 @@ const nextConfig: NextConfig = {
     return [
       ...to(["merchant-owned-commerce", "infrastructure-vs-marketplace", "neighborhood-demand"], "own-your-ordering-channel"),
       ...to(["orchestration-in-local-commerce", "local-commerce-stack"], "restaurant-ordering-stack"),
+      // A restaurant's SMS program page lives only on the restaurant's own domain.
+      {
+        source: "/sms/restaurant-programs/pasta-and-pita-grill",
+        destination: "https://pastaandpitagrill.com/en/sms/program",
+        permanent: true,
+      },
     ];
   },
   async headers() {
