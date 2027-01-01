@@ -422,8 +422,8 @@ export default function PrivacyPage() {
             messages through N4Cluster Deals, its own program, to diners who
             opt in to it separately. N4Cluster also sends marketing text
             messages on behalf of participating restaurants that run their own
-            program (see our <a href="/terms#sms-restaurant-programs">SMS Terms</a>),
-            only to diners who opt in to that specific restaurant’s program.
+            program (restaurants that run their own SMS programs publish their
+            own terms and privacy policy on their own websites), only to diners who opt in to that specific restaurant’s program.
             N4Cluster keeps the consent records for those programs as the
             restaurant’s technology provider. Mobile numbers and SMS opt-in
             data are not shared with third parties or affiliates for their
