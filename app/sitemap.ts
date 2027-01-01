@@ -1,7 +1,6 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/content/site/settings";
 import { resources } from "@/content/pages/resources";
-import { restaurantProgramPages, restaurantProgramPath } from "@/content/legal/sms-restaurant-program-page";
 
 const staticRoutes = [
   "",
@@ -25,7 +24,6 @@ const staticRoutes = [
   "/sms/orders",
   "/sms/verification",
   "/cookies",
-  ...restaurantProgramPages.map((p) => restaurantProgramPath(p.slug)),
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

@@ -15,7 +15,7 @@ export const smsAnchor = "sms";
 export const smsTermsHeading = "Text Messaging (SMS) Terms";
 
 export const smsTermsIntro =
-  'N4Cluster Inc ("N4Cluster") operates three text message programs of its own, each with its own opt-in. Order notifications and verification codes never include marketing. N4Cluster Deals is our marketing program and is sent only to diners who opt in to it separately. N4Cluster also sends marketing texts on behalf of participating restaurants that run their own programs, described under Restaurant SMS programs below.';
+  'N4Cluster Inc ("N4Cluster") operates three text message programs of its own, each with its own opt-in. Order notifications and verification codes never include marketing. N4Cluster Deals is our marketing program and is sent only to diners who opt in to it separately. N4Cluster also sends marketing texts on behalf of participating restaurants that run their own programs. Restaurants that run their own SMS programs publish their own terms and privacy policy on their own websites.';
 
 export const smsPrograms = [
   {
